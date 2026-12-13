@@ -1,0 +1,11 @@
+{
+ "id":"./","start_url":"./","scope":"./",
+ "name":"Henry's Math band","short_name":"Henry's Math band",
+ "lang":"zh-CN","display":"standalone","background_color":"#f6fcfa","theme_color":"#103633",
+ "description":"跟着音乐拖动数字，探索数学符号和图形。",
+ "icons":[
+ {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+ {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+ {"src":"maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ]
+}

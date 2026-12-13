@@ -1,0 +1,329 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Henry's Math band</title><link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#103633">
+<meta name="apple-mobile-web-app-title" content="Henry's Math band">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#202136;background:radial-gradient(#e9e2cf 1px,transparent 1.4px) 0 0/22px 22px,#fffbef;font:700 18px Arial,'Noto Sans CJK SC',sans-serif;overflow:hidden}
+main{height:100dvh;display:flex;flex-direction:column;padding:2.6vh 3.4vw;gap:1vh}
+header,footer,nav,button,.row{display:flex;align-items:center;justify-content:center;gap:1vw}
+header{justify-content:space-between}button{font:inherit;color:inherit;border:2.5px solid;background:#fffef8;border-radius:16px;box-shadow:0 4px #202136;cursor:pointer;height:clamp(40px,6.4vh,62px);min-width:44px;padding:0 1.1vw}
+button:active{transform:translateY(3px);box-shadow:none}
+.logo{font-size:clamp(17px,2.2vw,34px);font-weight:1000;letter-spacing:1px}.logo svg{width:1.7em}
+#music{background:#ffda59;font-size:clamp(13px,1.4vw,20px)}
+#stage{width:100%;height:100%;position:absolute;inset:0;cursor:ns-resize}
+section{flex:1;position:relative}
+.arrow{position:absolute;top:44%;border-radius:50%;width:clamp(42px,5.4vw,84px);height:auto;aspect-ratio:1;background:white}
+#next{right:0}#prev{left:0}
+footer{padding:1vh 0 1.4vh}footer button{width:8.1vw;max-width:110px;height:clamp(44px,9vh,92px);font-size:clamp(21px,2.8vw,43px);font-weight:900}
+#all{width:auto;max-width:none;background:#202136;color:#fff;border-color:#202136;font-size:clamp(14px,1.55vw,22px);padding:0 1.7vw}
+#hint{text-align:center;font-size:clamp(13px,1.55vw,23px);color:#56566c}
+dialog{border:3px solid;border-radius:24px;background:#fffbef;color:inherit;width:min(900px,94vw);padding:22px;max-height:90dvh;box-shadow:0 6px;touch-action:pan-y}
+dialog *{touch-action:pan-y}dialog::backdrop{background:#20213690}
+.list{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:12px 0 20px}.list button{font-size:14px;flex-direction:column;gap:1px;height:72px;padding:0}.list b{font-size:25px}
+#actor,#reply{transform-box:fill-box;transform-origin:center bottom}
+@media(orientation:portrait){footer button{min-width:0;width:10vw;height:6vh;border-radius:10px}#all{font-size:13px}.list{grid-template-columns:repeat(4,1fr)}.arrow{top:49%}main{padding:2vh 2vw}.logo{letter-spacing:0}#hint{font-size:3.4vw}}
+@media(max-height:510px){main{padding:1.5vh 3vw}footer{padding:0 0 4px}button{height:34px;border-radius:11px}footer button{height:38px}}
+</style>
+<style>
+:root{--edge:#838383;--mid:#fff;--glow:transparent}
+body{background:var(--mid);color:#080808;font-weight:500}
+main{padding:0;gap:0;background:linear-gradient(to bottom,var(--edge),transparent 34%,transparent 66%,var(--edge)),linear-gradient(112deg,#ffffff28,transparent 54%,#0001),var(--mid);transition:background-color .3s;overflow:hidden}
+main:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 22%,#ffffff16 22% 28%,#ffffff32 28% 72%,#ffffff16 72% 78%,transparent 78%)}
+header.tools{position:absolute;inset:0 0 auto;z-index:2;padding:2vh 2vw;pointer-events:none}
+button{pointer-events:auto;border:1px solid #0002;background:#ffffff63;border-radius:40px;box-shadow:none;height:clamp(40px,6vh,52px);padding:0 16px;font-weight:600;font-size:clamp(14px,1.55vw,19px);backdrop-filter:blur(8px)}
+#music,#all{background:#ffffff63;color:#101010;border:1px solid #0002;font-size:clamp(14px,1.55vw,19px);padding:0 16px}
+button:hover{background:#fffc!important}
+#title{position:absolute;top:2.6%;width:100%;text-align:center;pointer-events:none;text-shadow:2px 3px 5px #0004;font:500 clamp(27px,min(7vh,7.5vw),88px)/1.04 Arial,sans-serif}
+#cn{font:600 clamp(16px,min(3.4vh,4vw),42px)/1.55 Arial,"Noto Sans CJK SC",sans-serif;letter-spacing:0}
+#stage{top:14%;height:65%;overflow:visible}
+.arrow{background:transparent;backdrop-filter:none;border:none;top:46%;opacity:.47;width:clamp(44px,6vw,84px)}
+#formula{position:absolute;bottom:8.2%;width:100%;text-align:center;font:500 min(9vh,10vw)/1.2 Arial,sans-serif;pointer-events:none;text-shadow:2px 4px 5px #0003;white-space:nowrap}
+#reply{display:inline-block}#hint{position:absolute;bottom:2.4%;width:100%;font-size:clamp(12px,min(2.3vh,3.2vw),23px);color:#111c;pointer-events:none;text-shadow:0 1px 3px #fff8}
+#keys{display:none}#actor{filter:drop-shadow(3px 6px 3px #0004) drop-shadow(0 0 6px var(--glow))}
+#mode{position:absolute;right:2%;bottom:7%;z-index:2}
+dialog{background:#f4f4f4}dialog button{border-radius:14px;border:1px solid #0002}
+@media(max-aspect-ratio:1/1){#title{top:9%;font-size:8vw}#stage{top:19%;height:56%}#formula{bottom:17%}#mode{bottom:8%;right:50%;transform:translateX(50%)}#hint{bottom:3%}}
+@media(max-height:490px){button{padding:0 9px;height:33px}#mode{bottom:9%}#hint{bottom:1%}}
+@media(max-width:820px){button,#music,#all{font-size:13px;padding:0 10px}nav{gap:4px}}
+</style>
+<style>
+#cover{position:fixed;inset:0;background:linear-gradient(180deg,#9fb9b7,#f6fcfa 37%,#f6fcfa 63%,#99b5b3);z-index:20;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3vh}
+#cover[hidden],#mode[hidden]{display:none}
+#cover h1{font-size:min(6vh,8vw);margin:0;letter-spacing:0;font-family:Arial,sans-serif}
+#cover b{font:800 min(15vh,18vw)/1 Arial;color:#102c2b;letter-spacing:.08em}
+#cover button{background:none;border:0;color:#304e4d}
+#cover #go{background:#102f2e;color:white;height:clamp(48px,8vh,80px);font-size:clamp(18px,3vh,30px);padding:0 2.2em}
+#mode{background:#163f3c;color:#fff;font-size:clamp(13px,1.5vw,22px)}
+#mode:hover{background:#24625c!important}
+#stage{height:64%;top:15%}#actor{filter:drop-shadow(2px 4px 2px #0002)}
+#formula{font-size:min(8vh,10vw);bottom:8%}#reply{color:#00594f}
+#hint{color:#173b39}#catalog button{background:#e4f2f0!important;color:#112e2c}#catalog button:hover{background:#b9dcd6!important}
+@media(max-aspect-ratio:1/1){#stage{height:59%;top:17%}#formula{bottom:16%}#mode{bottom:8%}}
+</style>
+<div id="cover"><img src="icon-192.png" alt="" style="height:min(22vh,32vw);border-radius:24%;box-shadow:0 10px 32px #12363224"><h1>Henry's Math band</h1><button id="go">♫　开始演奏</button><button id="silent">静音进入</button><button id="installApp" style="display:none;border:1px solid #173b3950">安装到桌面</button></div>
+<main><header class="tools"><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
+<section><div id="title"><div id="en"></div><div id="cn"></div></div>
+<svg id="stage" role="img"></svg><button class="arrow" id="prev" aria-label="上一个"></button><button class="arrow" id="next" aria-label="下一个"></button><div id="formula"></div><button id="mode">看图解</button><div id="hint"></div><div id="keys"></div></section></main>
+<dialog id="menu"><header>选择乐队成员<button id="closeMenu">关闭 ×</button></header><div id="catalog"></div></dialog>
+<audio loop preload="auto" id="song" src="./band.mp3"></audio>
+<script>
+const $=s=>document.getElementById(s),S=$('stage'),song=$('song'),ink='#132524',red='#00776c',blue='#89bfb9',sun='#65b9af',mint='#a1d3cc',purple='#d2e8e5',pink='#508f86',colors=[red,blue,sun,mint,purple,pink],C=i=>colors[i%6],pi=Math.PI
+// symbol, name, initial value, minimum, maximum, optional second control
+const D=[
+['+','加法',3,0,999,2,0,999],['−','减法',7,0,999,3,0,999],['×','乘法',3,1,9,4,0,111],['÷','除法',4,0,111,3,1,9],
+['<>','比大小',4,0,12,7,0,12],['½','分数',3,0,12,8,1,12],['%','百分比',45,0,100],
+['²','平方',4,1,31],['√','平方根',5,1,31],['³','立方',3,1,9],['|x|','绝对值',-4,-9,9],['2ⁿ','指数',4,0,9],['log','对数',5,0,9],
+['∠','角',60,0,180],['π','圆周率',6,1,10],['△','勾股定理',3,1,10,4,1,10],['sin','正弦',30,0,360],['cos','余弦',60,0,360],['tan','正切',45,0,360],
+['!','阶乘',5,0,9],['Σ','求和',5,1,15],['∞','无穷',4,1,14],['lim','极限',3,1,9],['d/dx','导数',3,0,9],['∫','积分',4,0,9],
+['x','未知数',4,0,20,3,0,20],['∈','属于',4,1,9],['∪','并集',2,0,4],['∩','交集',2,0,4],['P','概率',3,0,10],['→','向量',4,-6,6,3,-4,4],['∏','连乘',3,1,6],['=','等于',5,0,99],['≈','约等于',5,2,99],['＞','大于',5,1,99],['＜','小于',4,0,98],['≠','不等于',5,0,98],['$','超级阶乘',3,1,3],['A','长方形面积',6,1,14,4,1,10],['P','长方形周长',6,1,14,4,1,10],['△','三角形面积',6,1,14,4,1,10],['C','圆周长',5,1,10],['A','圆面积',5,1,10],['k','斜率',6,1,12,3,0,8],['x̄','平均数',4,0,12,8,0,12]]
+let i=0,a,b,drag=null,show=true,born=0,portrait,answer,started=false
+const T=(x,y,t,size=26,fill=ink,weight=800)=>`<text x="${x}" y="${y}" text-anchor="middle" dy=".34em" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`,
+P=(d,f='none',w=4,c=ink)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`,
+L=(x,y,X,Y,c=ink,w=4)=>P('M'+x+' '+y+'L'+X+' '+Y,'none',w,c),
+O=(x,y,r,f,w=3,c=ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`,
+R=(x,y,w,h,f,r=7,s=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${ink}" stroke-width="${s}"/>`,
+G=(x,y,s,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`,rep=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join(''),
+fmt=n=>+n.toFixed(3),fact=n=>n?n*fact(n-1):1,
+star=(x,y,k,f)=>G(x,y,P('M0 -24 Q3 -4 20 0 Q3 4 0 24 Q-4 4 -20 0 Q-4 -4 0 -24Z',f,3),k)
+function candy(x,y,r,f){return O(x,y,r,f,2);return G(x,y,P('M-13 0L-28 -13V13ZM13 0L28 -13V13Z',f,2.5)+O(0,0,17,f,2.5)+P('M-9 -4Q-7 -10 -2 -10','none',4,'white'),r/17)}
+function dots(n,x,y,w,h,f,cut=0){
+if(n>40){let size=Math.min(1,w/175,h/115);return G(x,y,rep(3,j=>{let k=Math.floor(n/10**(2-j))%10;return G((j-1)*55,0,rep(k,z=>R(-19,22-9*z,38,7,j===0?'#00776c':j===1?'#62b0a8':'#c2dcd6',1,1))+T(0,49,['百','十','个'][j],16))}),size)}
+if(!n)return T(x,y,0,42)
+let cols=Math.min(n,Math.ceil(Math.sqrt(n*w/h*.72))),rows=Math.ceil(n/cols),d=Math.min(w/cols,h/rows*1.48,82)
+return rep(n,j=>{let X=x+(j%cols-(Math.min(cols,n-Math.floor(j/cols)*cols)-1)/2)*d,Y=y+(Math.floor(j/cols)-(rows-1)/2)*d*.68;return candy(X,Y,d*.24,j>=n-cut?'#dedbe2':f)+(j>=n-cut?L(X-d*.31,Y+d*.3,X+d*.31,Y-d*.3,ink,3):'')})}
+function grid(n,m,x,y,w,h,paint){let d=Math.min(w/n,h/m);return rep(n*m,j=>R(x+(j%n-n/2)*d,y+(Math.floor(j/n)-m/2)*d,d*.96,d*.96,paint(j),d*.12,Math.min(2,d*.08)))}
+function art(){
+let g='',q='',v='',desc='',sym=D[i][0],n=a*b,r=a*pi/180,X=222+112*Math.cos(r),Y=125-112*Math.sin(r),eq='=',c=C(i)
+switch(i){
+case 32:case 34:case 35:case 36:{
+let other=i===32?a:i===34?a-1:a+1;q=String(a);v=other;eq=D[i][0]
+g=dots(a,94,120,185,205,red)+T(218,120,eq,40)+dots(other,345,120,185,205,blue)
+desc=i===32?'两边的珠子一样多':i===36?'两边的珠子数量不同':i===34?'左边多一颗，大口朝左':'右边多一颗，大口朝右';break}
+case 33:q='√'+a;v=fmt(Math.sqrt(a));eq=v===Math.sqrt(a)?'=':'≈';g=R(220-9*Math.sqrt(a),113-9*Math.sqrt(a),18*Math.sqrt(a),18*Math.sqrt(a),'#efe4ff')+T(365,113,'面积 '+a,22)+T(220,234,'边长 '+eq+' '+v,24);desc=eq==='='?'这次刚好是整数':'边长取到小数点后三位';break
+case 37:q=a+'$';v=[1,1,2,12][a];g=rep(a,j=>G(220+(j-(a-1)/2)*138,120,T(0,-65,(j+1)+'!',27)+rep(fact(j+1),z=>O((z%3-(Math.min(3,fact(j+1))-1)/2)*30,Math.floor(z/3)*30,11,mint))+(j<a-1?T(69,4,'×',24):'')));desc='把从 1 到这个数的阶乘连乘起来';break
+case 0:case 1:
+v=i?a-b:a+b;q=a+' '+sym+' '+b
+g=i&&a>40?dots(a-b,220,120,300,220,red):i?dots(a,220,120,430,220,red,b):dots(a,94,120,192,215,red)+T(220,120,'+',42)+dots(b,346,120,192,215,blue)
+desc=i&&a>40?'拿走 '+b+' 颗，看看剩下的数位柱':i?`拿走 ${b} 颗珠子，还剩几颗？`:'把两边的珠子放在一起';break
+case 2:case 3:{
+let groups=i===2?a:b,per=i===2?b:a
+q=i===2?a+' × '+b:n+' ÷ '+b;v=i===2?n:a
+let cols=Math.ceil(Math.sqrt(groups*1.5)),rows=Math.ceil(groups/cols),w=430/cols,h=230/rows
+g=rep(groups,j=>{let x=5+j%cols*w,y=5+Math.floor(j/cols)*h;return R(x,y,w-4,h-4,'#fff',8,2)+(per>12||groups>9?T(x+w/2-2,y+h/2,per,Math.min(36,h*.52,w*.48)):dots(per,x+w/2-2,y+h/2,w-12,h-14,C(j)))})
+desc=i===2?`${a} 盒珠子，每盒 ${b} 颗`:`${n} 颗珠子平均分给 ${b} 人`;break}
+case 4:q=a+'  ?  '+b;v=a>b?'＞':a<b?'＜':'＝';eq='';g=dots(a,100,120,190,220,red)+dots(b,340,120,190,220,blue);desc='哪边更多？大口朝向多的一边';break
+case 5:case 6:{
+let m=i===5?b:100;q=i===5?a+' / '+b:a+'%';v=fmt(a/m);if(a/m!==v)eq='≈'
+g=i===6?grid(10,10,220,120,230,230,j=>j<a?mint:'white'):rep(m,j=>{let t=2*pi/m,u=t*j,z=u+t;return m===1?O(220,120,110,a?sun:'white'):P(`M220 120L${220+110*Math.sin(u)} ${120-110*Math.cos(u)}A110 110 0 ${t>pi?1:0} 1 ${220+110*Math.sin(z)} ${120-110*Math.cos(z)}Z`,j<a?sun:'white',3)})
+desc=`平均分成 ${m} 份，涂了 ${a} 份`;break}
+case 7:case 8:{
+let root=i===8,area=a*a,w=38+164*Math.sqrt(a/31),x=220-w/2,y=117-w/2
+q=root?'√'+area:a+'²';v=root?a:area
+let side=root&&!show?'?':a,total=!root&&!show?'?':area
+g=R(x,y,w,w,root?'#a5d6ce':'#cde5e1',0,3)+rep(a-1,j=>{let pos=(j+1)*w/a;return L(x+pos,y,x+pos,y+w,'#527e79',1.1)+L(x,y+pos,x+w,y+pos,'#527e79',1.1)})
+g+=L(x,y+w,x+w,y+w,'#00766b',6)+L(x,y,x,y+w,'#00766b',6)+T(220,y+w+22,'边长 '+side,21,'#005b50')+T(x-29,117,side,23,'#005b50')+L(x+w,117,354,117,ink,2)+T(387,91,'面积',19)+T(387,121,total,29)+T(387,153,'平方格',16)
+desc=root?'知道面积，沿底边数一数有几格':'每行 '+a+' 格，一共有 '+a+' 行';break}
+case 38:case 39:case 40:{
+let w=a*24,h=b*21,x=220-w/2,y=118-h/2
+w=a*20;h=b*20;x=220-w/2;y=118-h/2
+let per=i===39,tri=i===40
+q=per?'2 × ('+a+' + '+b+')':a+' × '+b+(tri?' ÷ 2':'');v=per?2*(a+b):a*b/(tri?2:1)
+g=R(x,y,w,h,per?'#f7fffe':'#a6d8d1',0,2)+rep(a-1,j=>L(x+20*(j+1),y,x+20*(j+1),y+h,'#80a9a4',1))+rep(b-1,j=>L(x,y+20*(j+1),x+w,y+20*(j+1),'#80a9a4',1))
+if(tri)g+=P(`M${x} ${y}h${w}v${h}Z`,'#ffffffbb',2)
+if(per)g+=P(`M${x} ${y}h${w}v${h}h-${w}Z`,'none',6,'#00766b')
+g+=T(220,y+h+23,(tri?'底 ':'长 ')+a,21)+T(x-33,118,(tri?'高 ':'宽 ')+b,20)
+desc=per?'沿四条边走一圈，要走多远？':tri?'沿对角线切开，两块面积一样大':'把地板铺满，要用多少块方砖？';break}
+case 41:case 42:{
+let r=a*10,area=i===42;q=area?'π × '+a+'²':'2 × π × '+a;eq='≈';v=fmt(area?pi*a*a:2*pi*a)
+g=O(210,120,r,area?'#9ed6cc':'#f9fffe',area?2:6,'#00766b')+L(210,120,210+r,120)+O(210,120,4,ink,0)+T(368,120,'半径 '+a,22)
+desc=area?'草坪有多大？看圆里面的部分':'沿圆形跑道跑一圈，有多远？';break}
+case 43:{
+let w=a*23,h=b*22,x=76,y=215;q=b+' ÷ '+a;v=fmt(b/a);eq=v===b/a?'=':'≈'
+g=P(`M${x} ${y}h${w}v-${h}Z`,'#cde6e1',3)+L(x,y,x+w,y-h,'#00766b',7)+T(x+w/2,238,'向前 '+a,19)+T(x+w+51,y-h/2,'升高 '+b,19)+O(x+w,y-h,10,'white')
+desc='向前走 1 米，坡道升高多少米？';break}
+case 44:{
+let t=a+b,avg=t/2;q='('+a+' + '+b+') ÷ 2';v=avg
+g=rep(2,j=>R(85+195*j,221-16*(j?b:a),76,16*(j?b:a),mint,0,2)+T(123+j*195,200-16*(j?b:a),j?b:a,21))+L(47,221,390,221)+L(46,221-16*avg,394,221-16*avg,'#00695f',4)
+desc='把两杯水倒匀，横线就是平均水位';break}
+case 9:q=a+'³';v=a**3;{let d=11;for(let z=0;z<a;z++)for(let k=0;k<a;k++)for(let j=0;j<a;j++){let x=220+(j-k)*d,y=120+((j+k)/2-z)*d;g+=G(x,y,P('M0 -1L1 -.5L0 0L-1 -.5Z',sun,.1)+P('M-1 -.5L0 0V1L-1 .5Z',red,.1)+P('M1 -.5L0 0V1L1 .5Z',blue,.1),d)}}desc=`每层 ${a*a} 块，叠 ${a} 层`;break
+case 10:q='|'+a+'|';v=Math.abs(a);g=L(20,125,420,125)+rep(19,j=>L(40+j*20,116,40+j*20,134))+L(220,125,220+a*20,125,red,9)+O(220+a*20,125,12,sun)+T(220,162,0)+T(220+a*20,83,a);desc='从这里走回 0，要走几步？';break
+case 11:case 12:q=i===11?'2 的 '+a+' 次方':'log₂ '+2**a;v=i===11?2**a:a;g=rep(a+1,j=>R(20+j*41,200-20*j,35,15+20*j,C(j),4,2)+T(37+j*41,183-20*j,2**j,18));desc='从 1 开始，每走一级就翻倍';break
+case 13:q='∠';v=a+'°';g=P(`M220 201H300A80 80 0 0 0 ${220+80*Math.cos(r)} ${201-80*Math.sin(r)}Z`,sun,2)+L(220,201,402,201)+L(220,201,220+180*Math.cos(r),201-180*Math.sin(r),ink,7)+O(220,201,9,red)+O(220+180*Math.cos(r),201-180*Math.sin(r),13,blue);desc='剪刀张得越开，角就越大';break
+case 14:q='圆周长 ÷ 直径';v='π';g=O(210,120,10*a,'#f9fffe',6,ink)+L(210-10*a,120,210+10*a,120,red,6)+T(58,165,'直径 '+2*a,20)+T(372,67,'周长',20)+T(372,97,'≈ '+fmt(2*a*pi),20);desc='圆变大了，比值还是约 3.14';break
+case 15:{let w=24*a,h=19*b,d=18;w=d*a;h=d*b;let x=220-w/2,y=128+h/2;g=P(`M${x} ${y}h${w}l-${w} -${h}Z`,'#c1eaff')+R(x,y-13,13,13,'white',0,2)+T(220,y+22,a)+T(x-24,128,b)+T(244,105,'?');q=`√(${a}² + ${b}²)`;v=fmt(Math.hypot(a,b));if(v!==Math.hypot(a,b))eq='≈';desc='沿两条直角边走，抄近路有多远？';break}
+case 16:case 17:case 18:{
+let t=[Math.sin,Math.cos,Math.tan][i-16](r);q=sym+' '+a+'°';v=i===18&&a%180===90?'无定义':fmt(t);if(typeof v==='number'&&Math.abs(v-t)>1e-9)eq='≈';if(typeof v==='string')eq=''
+g=P('M157 239L222 125L287 239Z','#e0d9fc')+O(222,125,112,'#fffef9',5)+rep(12,j=>{let x=222+112*Math.cos(j*pi/6),y=125+112*Math.sin(j*pi/6);return L(222,125,x,y,'#e5dfcf',2)+O(x,y,8,C(j),2)})+L(73,125,370,125,ink,2)+L(222,6,222,244,ink,2)+L(222,125,X,Y)+L(222,125,X,125,blue,i===16?4:9)+L(X,125,X,Y,red,i===17?4:9)+O(222,125,6,ink)+O(X,Y,14,sun)+T(389,91,'右 +',18)+T(307,13,'上 +',18)
+desc=['看竖线，座舱高出圆心多少？','看横线，座舱离中心向右多远？','竖向位移 ÷ 横向位移'][i-16];break}
+case 19:case 31:q=i===19?a+'!':Array.from({length:a},(_,k)=>k+1).join('×');v=fact(a)
+g=rep(a,j=>{let x=220+(j-(a-1)/2)*Math.min(68,414/a);return G(x,88,O(0,0,25,mint)+T(0,0,'ABCDEFGHI'[(j+Math.floor(born))%a],24)+T(0,68,a-j,26)+T(0,97,'种选法',16),Math.min(1,6.5/a))})||T(220,120,'空队伍也算 1 种',26)
+if(a>1&&i===19)g+=T(220,222,rep(a,j=>(j?' × ':'')+(a-j)),a>7?20:24)
+desc=i===19?`${a} 个小伙伴排队，有几种排法？`:'把从 1 到这个数的整数全部乘起来';break
+case 20:q=a<4?Array.from({length:a},(_,j)=>j+1).join(' + '):'1 + 2 + … + '+a;v=a*(a+1)/2;{let d=Math.min(39,218/a);g=rep(a,j=>rep(j+1,k=>R(220+(j-a/2)*d,233-(k+1)*d,d,d,C(j),3,2)))}desc='每天多搭一块，一共用了几块？';break
+case 21:q=a+' + 1';v=a+1;g=P('M220 120C400 -120 482 356 220 120C-42 -116 40 360 220 120Z','none',18,'#ccc2f9')+rep(24,j=>{let t=j*pi/12;return O(220+148*Math.sin(t),120+68*Math.sin(2*t),j===a?14:5,j===a?sun:ink,1)})+T(220,222,'…  '+a+'   '+(a+1)+'   '+(a+2)+'  …',27);desc='再大的数也能加 1，永远没有最后一个';break
+case 22:q='1 − 1/'+2**a;v=+(1-2**(-a)).toFixed(5);if(v!==1-2**(-a))eq='≈'
+g=R(20,102,400,42,'white')+rep(a,j=>R(20+400*(1-2**(-j)),102,400/2**(j+1),42,C(j),1,1))+T(20,175,'0')+T(420,175,'1')+O(420-400/2**a,76,12,red);desc='每次走完剩下一半，越来越接近 1';break
+case 23:case 24:{
+let d=i===23;q=d?'V′('+a+')':'∫ 2t dt（0 到 '+a+'）';v=(d?2*a:a*a)+(d?' 升/秒':' 升')
+g=R(22,50,125,176,'white',10,4)+R(27,221-165*a*a/81,115,165*a*a/81,blue,3,0)+P('M18 12H82V31','none',12)+L(82,38,82,221-165*a*a/81,blue,Math.max(0,a*1.5))+T(84,194,a*a+' L',21)+L(196,218,427,218)+L(196,218,196,17)+T(300,12,d?'水量 V = t²':'流速 = 2t',20)
+let x=196+24*a,y=218-(d?2*a*a:18*a)
+g+=d?P('M196 218Q304 218 412 56','none',5,blue)+L(x-44,y+44*a/6,x+44,y-44*a/6,red,5):P(`M196 218L${x} ${y}V218Z`,mint,1)+L(196,218,412,56,ink,4)
+g+=O(x,y,8,sun)+T(305,240,a+' 秒',19);desc=d?'切线越陡，这一刻水流得越快':'把每一刻流入的水都加起来，就是阴影面积';break}
+case 25:q='x + '+b+' = '+(a+b);v='x = '+a;eq='';g=R(25,50,390,62,'white',4)+R(25,50,390*a/Math.max(1,a+b),62,mint,3)+T(220,23,'合计 '+(a+b),23)+T(127,165,'盒内 x',24)+T(311,165,'盒外 '+b,24)+O(61,165,10,mint)+O(244,165,10,'white');desc='盒子里藏着几颗珠子？';break
+case 26:q=a+' ∈ 偶数集？';eq='';v=a%2?'否':'是';g=R(67,67,306,123,'#caf5df',60)+T(220,139,'2    4    6    8    …',31)+O(a%2?38:220,a%2?33:81,22,sun)+T(a%2?38:220,a%2?33:81,a);desc='能平均分成两份的整数是偶数';break
+case 27:case 28:{
+let union=i===27;q=union?'A ∪ B 的个数':'A ∩ B 的个数';v=union?8-a:a
+let member=(x,y,on)=>O(x,y,12,on?'#00665d':'white',2,on?'#00665d':'#9cb7b3')
+g=O(161,119,110,'none',3)+O(279,119,110,'none',3)+T(102,74,'A',23)+T(338,74,'B',23)
+g+=rep(a,j=>member(220,119+(j-(a-1)/2)*34,true))+rep(4-a,j=>member(102+39*(j%2),112+40*Math.floor(j/2),union)+member(338-39*(j%2),112+40*Math.floor(j/2),union))
+desc=union?'两队合在一起，中间的人只算一次':'只数同时在两个圈里的深色圆点';break}
+case 29:q='P(深色球)';v=a*10+'%';g=rep(10,j=>O(76+j%5*72,81+78*Math.floor(j/5),31,j<a?red:blue));desc='闭眼随机摸一个，摸到深色球的机会有多大？';break
+case 30:q='位移';v='('+a+', '+b+')';g=rep(13,j=>L(70+j*25,20,70+j*25,220,'#cec9b9',2))+rep(9,j=>L(70,20+j*25,370,20+j*25,'#cec9b9',2))+O(220,120,7,ink)+L(220,120,220+a*25,120-b*25,red,7)+(a||b?`<g transform="translate(${220+a*25} ${120-b*25}) rotate(${Math.atan2(-b,a)*180/pi})">`+P('M6 0L-16 -10V10Z',red,2)+'</g>':'');desc='向右和向上为正，箭头指向终点';break
+}
+return {g,q,v,desc,eq}}
+const names='Plus|Minus|Times|Divide|Compare|Fraction|Percent|Square|Square Root|Cube|Absolute Value|Power|Logarithm|Angle|Pi|Pythagoras|Sine|Cosine|Tangent|Factorial|Summation|Infinity|Limit|Derivative|Integral|Unknown|Belongs To|Union|Intersection|Probability|Vector|Product|Equals|Approximately|Greater Than|Less Than|Not Equal|Super Factorial|Rectangle Area|Perimeter|Triangle Area|Circumference|Circle Area|Slope|Mean'.split('|')
+let lab=true,entered=0,order=[0,1,2,3,7,8,38,39,40,9,13,14,41,42,15,43,16,17,18,5,6,29,44,11,12,10,32,36,33,4,34,35,19,37,20,31,21,22,23,24,25,26,27,28,30]
+const pairs=[[0,1],[2,3],[7,8],[38,39,40],[14,41,42],[11,12],[16,17,18],[23,24],[27,28],[34,35]]
+function nextPair(){let group=pairs.find(row=>row.includes(i));return group?group[(group.indexOf(i)+1)%group.length]:null}
+const theme=[['#949691','#fcfdfb'],['#817f7d','#fafafa'],['#7187ac','#e3efff'],['#ae5859','#ffb8b5'],['#a68b48','#ffedae'],['#8271a9','#ede5ff'],['#609187','#ddfff5']]
+function glyph(){
+let bar=(x,y,u,v,w=25)=>L(x,y,u,v,'black',w),dot=(x,y,r)=>O(x,y,r,'black',0),h=bar(-109,0,109,0),sym=D[i][0],bits
+switch(i){
+case 0:bits=[h,bar(0,-109,0,109)];break
+case 1:bits=[h];break
+case 2:bits=[bar(-80,-80,80,80),bar(-80,80,80,-80)];break
+case 3:bits=[h,dot(0,-76,24),dot(0,76,24)];break
+case 6:bits=[bar(-70,100,70,-100,17),O(-70,-64,32,'none',16,'black'),O(70,64,32,'none',16,'black')];break
+case 8:bits=[P('M-119 9L-91 -10L-48 88L9 -91H118','none',21,'black')];break
+case 11:bits=[P('M-89 50L0 -70L89 50','none',26,'black')];break
+case 19:bits=[P('M-19 -112H19L10 43H-10Z','black',0),dot(0,85,19)];break
+case 32:case 36:bits=[bar(-100,-36,100,-36,19),bar(-100,36,100,36,19)];if(i===36)bits.push(bar(-61,96,61,-96,18));break
+case 33:bits=[-40,40].map(y=>G(0,y,P('M-100 8C-30 -62 30 61 100 -8','none',22,'black')));break
+case 34:case 35:case 4:{let d=i===34||i===4&&a>b?1:-1;bits=i===4&&a===b?[bar(-95,-37,95,-37),bar(-95,37,95,37)]:[bar(-92*d,-72,92*d,0,20),bar(-92*d,72,92*d,0,20)];break}
+default:if(i===7||i===9)sym='x'+sym
+bits=[`<text text-anchor="middle" dominant-baseline="central" y="-8" fill="black" font-family="Arial, sans-serif" font-weight="600" font-size="${sym.length>2?135:sym.length>1?178:260}">${sym}</text>`]
+}
+return '<g stroke-linecap="butt" stroke-linejoin="miter">'+bits.map((v,k)=>'<g id="piece'+k+'">'+v+'</g>').join('')+'</g>'
+}
+function render(){
+portrait=innerWidth<=innerHeight
+let {g,q,v,desc,eq}=art(),p=portrait,ex=true
+let [edge,mid]=i<4?['#a6b9b6','#fafdfb']:i>=16&&i<=18?['#95aebc','#f4faff']:['#91b2af','#f6fcfa']
+let style=document.documentElement.style
+style.setProperty('--edge',edge);style.setProperty('--mid',mid);style.setProperty('--glow',i===19?'#ff0000':i===37?'#ffb000':'transparent')
+$('en').textContent=names[i];$('cn').textContent=D[i][1]
+let to=nextPair();$('mode').hidden=to===null;if(to!==null)$('mode').textContent='换看'+D[to][1]
+$("en").style.fontSize="";let ew=document.createRange();ew.selectNodeContents($("en"));let maxWidth=portrait?innerWidth*.94:innerWidth-2*document.querySelector("nav").offsetWidth-innerWidth*.06;if(ew.getBoundingClientRect().width>maxWidth)$("en").style.fontSize=Math.max(15,parseFloat(getComputedStyle($("en")).fontSize)*maxWidth/ew.getBoundingClientRect().width)+"px"
+let w=p?560:1000,h=p?650:450
+S.setAttribute('viewBox',`0 0 ${w} ${h}`)
+S.setAttribute('aria-label',D[i][1]+'，'+desc)
+let x=ex?p?280:250:w/2,y=ex?p?150:217:h/2,k=ex?p?.78:.94:p?1.23:1.12
+g=g.replace(/#(?:e0d9fc|ccc2f9|efe4ff|caf5df|ffe?d9c7|fff3bb|c1eaff|96dbff99|e5dfcf|cec9b9|dedbe2)/gi,c=>c==='#96dbff99'?'#6ba49e80':'#c9dedb')
+S.innerHTML=G(x,y,'<g id="actor">'+glyph()+'</g>',k)+(ex?G(p?60:458,p?311:81,g)+T(p?280:678,p?606:370,desc,Math.min(26,436/desc.length)):'')
+let f=$('formula'),result=show?v:'?'
+f.replaceChildren();let span=document.createElement('span');span.id='reply';span.textContent=result
+if(i===4){f.append(a+' ',span,' '+b)}
+else if(i===24){f.innerHTML='<span style="position:relative;display:inline-block;margin-right:.58em">∫<small style="position:absolute;left:100%;font-size:.42em;top:0">'+a+'</small><small style="position:absolute;left:100%;font-size:.42em;bottom:0">0</small></span>2t dt = ';f.append(span)}
+else{if(i===11){f.innerHTML='2<sup>'+a+'</sup> = '}else f.append(q+' '+eq+' ');f.append(span)}
+f.style.fontSize='';let width=f.getBoundingClientRect().width;let range=document.createRange();range.selectNodeContents(f);let actual=range.getBoundingClientRect().width,limit=width*(p?.89:.58)
+if(actual>limit)f.style.fontSize=parseFloat(getComputedStyle(f).fontSize)*limit/actual+'px'
+}
+$('mode').onclick=()=>{select(nextPair())}
+function step(k){select(order[(order.indexOf(i)+k+order.length)%order.length])}
+function select(j){entered=performance.now();
+let last=i,old=a,other=b;i=(j+D.length)%D.length;[a,b]=[D[i][2],D[i][5]];
+if(last!==i&&pairs.some(pair=>pair.includes(i)&&pair.includes(last))){
+if(last===0&&i===1){a=old+other;b=other}
+else if(last===1&&i===0){a=old-other;b=other}
+else if([2,3].includes(i)){a=other;b=old}
+else if(last===5&&i===6){a=Math.round(100*old/other)}
+else if(last===6&&i===5){b=100;a=old}
+else if(last===34&&i===35)a=old-1
+else if(last===35&&i===34)a=old+1
+else{a=Math.max(D[i][3],Math.min(old,D[i][4]));if(b!==undefined)b=other}
+}
+show=true;born=performance.now();drag=null
+let start=Math.min(Math.floor(i/7)*7,D.length-7)
+$('keys').innerHTML=rep(7,k=>`<button aria-label="${D[start+k][1]}" data-id="${start+k}" style="background:${start+k===i?C(i):'#fffef8'}">${D[start+k][0]==='<>'?'≶':D[start+k][0]}</button>`)
+$('hint').textContent=(b!==undefined?(i===3?'↕ 左边调每人颗数，右边调人数':i===5?'↕ 左边调涂色，右边调总份数':i===30?'↕ 左边调横移，右边调纵移':i===43?'左边调前进距离，右边调高度':i===40?'左边调底，右边调高':[38,39].includes(i)?'左边调长，右边调宽':i===44?'分别拖动两边，改变水量':'↕ 左右两边分别上下拖动'):i===14?'↕ 改变半径':i===7?'↕ 拖动边长':i===8?'↕ 改变面积（整平方数）':[41,42].includes(i)?'↕ 改变半径':[23,24].includes(i)?'↕ 改变接水时间':[13,16,17,18].includes(i)?'↕ 改变角度':'↕ 上下拖动试一试')+'　·　松手看答案　·　轻点换一题'
+render()}
+function change(second,n){
+let d=D[i],clamp=(x,l,h)=>Math.max(l,Math.min(x,h))
+if(second)b=clamp(n,d[6],d[7]);else a=clamp(n,d[3],d[4])
+if(i===0){if(second)b=Math.min(b,999-a);else a=Math.min(a,999-b)}
+if(i===1){if(second)b=Math.min(a,b);else a=Math.max(a,b)}
+
+if(i===5)a=Math.min(a,b)
+}
+function tap(){
+let d=D[i],rand=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1))
+if(i<=3){let old=a;do{a=rand(1,[12,15,6,6][i]);b=rand(1,[12,a,6,6][i])}while(a===old)}
+else if([13,16,17,18].includes(i))a=a>=d[4]?0:Math.min(a+15,d[4])
+else change(false,a>=(i===5?b:d[4])?d[3]:a+1)
+}
+let pending=false
+function blocked(){pending=false;$('go').textContent='重试播放';$('music').textContent='重试音乐'}
+function play(){
+pending=true;$('go').textContent='音乐加载中…';$('music').textContent='加载中…'
+if(song.error)song.load()
+song.play().catch(()=>{if(pending)blocked()})
+}
+song.onplaying=()=>{if(song.paused)return;pending=false;started=true;$('cover').hidden=true;$('music').textContent='Ⅱ　暂停音乐'}
+song.onpause=()=>{$('music').textContent='♫　播放音乐'}
+song.onerror=blocked
+$('go').onclick=play
+$('silent').onclick=()=>{pending=false;started=true;song.pause();$('cover').hidden=true;$('music').textContent='♫　播放音乐'}
+$('music').onclick=()=>{if(song.paused)play();else{pending=false;song.pause()}}
+function unlock(){}
+S.parentElement.onpointerdown=e=>{
+if(drag||e.target.closest("button"))return;unlock();S.parentElement.setPointerCapture(e.pointerId)
+let second=b!==undefined&&e.clientX>innerWidth/2
+drag={id:e.pointerId,y:e.clientY,second,base:second?b:a,moved:false};show=false;render()}
+S.parentElement.onpointermove=e=>{
+if(!drag||drag.id!==e.pointerId)return
+let dy=(drag.y-e.clientY)*600/S.clientHeight
+if(!drag.moved&&Math.abs(dy)<5)return
+let first=!drag.moved;drag.moved=true
+let delta=[13,16,17,18].includes(i)?dy*.75:i===6?dy/4:dy/19
+if(i<3&&Math.abs(dy)>150)delta+=Math.sign(dy)*((Math.abs(dy)-150)/20)**2
+let before=a,prior=b;change(drag.second,drag.base+Math.round(delta));if(first||a!==before||prior!==b)render()}
+S.parentElement.onpointerup=S.parentElement.onpointercancel=e=>{
+if(!drag||drag.id!==e.pointerId)return
+if(!drag.moved&&e.type==='pointerup')tap()
+drag=null;show=true;born=performance.now();render()}
+for(let k of [-1,1]){let el=$(k<0?'prev':'next');el.innerHTML='<svg width="28" viewBox="0 0 32 32" stroke-linecap="round" stroke-linejoin="round">'+P(k<0?'M21 5L10 16L21 27':'M11 5L22 16L11 27','none',5)+'</svg>';el.onclick=()=>{unlock();step(k)}}
+$('catalog').innerHTML=[['算一算',0,7],['数与运算',7,13],['图形与角度',13,19],['排列、累加与变化',19,25],['代数、集合与概率',25,32],['更多符号',32,38],['测量与变化',38,D.length]].map(([title,s,end])=>title+'<div class="list">'+rep(end-s,k=>`<button data-id="${s+k}" style="background:${C(s+k)}"><b>${s+k===4?'≶':D[s+k][0]}</b>${D[s+k][1]}</button>`)+'</div>').join('')
+$('keys').onclick=$('catalog').onclick=e=>{let el=e.target.closest('button');if(el){unlock();$('menu').close();select(+el.dataset.id)}}
+$('all').onclick=()=>$('menu').showModal()
+$('closeMenu').onclick=()=>$('menu').close()
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('hint').textContent='此浏览器不支持全屏，试试横屏玩吧'}}
+onresize=render;onkeydown=e=>{if(!$('cover').hidden||$('menu').open)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight')step(e.key==='ArrowLeft'?-1:1);if(e.key==='ArrowUp'||e.key==='ArrowDown'){change(false,a+(e.key==='ArrowUp'?1:-1));born=performance.now();render()}}
+select(0)
+function dance(t){
+let time=song.paused?t/1000:song.currentTime,phase=time/.75,u=phase*pi,z=Math.abs(Math.sin(u)),ex=true,m=drag?.12:.43,age=Math.min(1,(t-entered)/400),bounce=Math.max(0,1-(t-born)/960),beat=Math.sin(2*u),sway=Math.sin(u*.5),accent=Math.pow(Math.abs(Math.cos(u*.5)),8),amplitude=portrait?64:144
+let x=m*amplitude*sway*(i===19||i===37?1.15:.57),y=m*(30-62*z),rotation=m*((i===37?49:i===19?29:15)*Math.sin(u)+beat*5),scale=(1+.074*beat*m)*(.58+.42*age)
+$('actor').setAttribute('transform',`translate(${x} ${y}) rotate(${rotation}) scale(${scale} ${scale*(1-.085*m*(1-z))})`)
+for(let j=0;j<3;j++){
+let part=$('piece'+j);if(!part)break
+let dir=j===1?-1:1,dx=0,dy=0,rot=0,sc=1
+if([3,6].includes(i)&&j){dx=dir*beat*19;dy=dir*accent*24;sc=1+dir*beat*.18}
+if([32,33,36].includes(i)&&j<2){dx=dir*accent*64;dy=dir*z*20}
+if([34,35,4].includes(i)&&j<2)rot=dir*beat*13
+if([0,2].includes(i))rot=dir*beat*12
+if(i===19&&j)dy=12*beat
+part.setAttribute('transform',`translate(${dx*m} ${dy*m}) rotate(${rot*m}) scale(${1+(sc-1)*m})`)
+}
+$('reply').style.transform=`translateY(${show?-Math.abs(Math.sin((t-born)/110))*Math.min(innerHeight*.05,42)*bounce:0}px) rotate(${5*bounce*Math.sin(t/70)}deg)`
+requestAnimationFrame(dance)}
+requestAnimationFrame(dance)
+
+let deferred
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();deferred=event;$('installApp').style.display='flex'
+})
+$('installApp').onclick=async()=>{if(deferred){let p=deferred;deferred=null;$('installApp').style.display='none';await p.prompt()}}
+window.addEventListener('appinstalled',()=>{$('installApp').style.display='none'})
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn)
+</script></html>
