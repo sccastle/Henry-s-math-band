@@ -61,6 +61,20 @@ dialog{background:#f4f4f4}dialog button{border-radius:14px;border:1px solid #000
 #formula{font-size:min(8vh,10vw);bottom:8%}#reply{color:#00594f}
 #hint{color:#173b39}#catalog button{background:#e4f2f0!important;color:#112e2c}#catalog button:hover{background:#b9dcd6!important}
 @media(max-aspect-ratio:1/1){#stage{height:59%;top:17%}#formula{bottom:16%}#mode{bottom:8%}}
+@property --edge{syntax:"<color>";inherits:true;initial-value:#858884}
+@property --mid{syntax:"<color>";inherits:true;initial-value:#fcfdfa}
+@property --light{syntax:"<color>";inherits:true;initial-value:#edf2ed}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#16483f}
+:root{transition:--edge .48s ease,--mid .48s ease,--accent .4s ease,--light .48s ease}
+main{background:radial-gradient(ellipse 50% 17% at 50% 6%,#ffffffad,transparent),radial-gradient(ellipse 54% 19% at 50% 95%,#ffffffa6,transparent),linear-gradient(180deg,var(--edge) 0%,var(--light) 22%,var(--mid) 36%,var(--mid) 64%,var(--light) 78%,var(--edge) 100%)}
+main:before{background:linear-gradient(180deg,transparent 22%,#ffffff14 22% 28%,#ffffff25 28% 72%,#ffffff14 72% 78%,transparent 78%)}
+#title,#formula{text-shadow:0 1px 5px #fffa,1px 3px 4px #0002}
+#reply{color:var(--accent)}
+#actor{filter:drop-shadow(0 0 6px var(--glow)) drop-shadow(2px 4px 2px #0002)}
+#hint{color:#0a1319;text-shadow:0 0 5px #fff,0 1px 1px #fffc}
+#mode,#mode:hover{background:var(--accent)!important}
+#music,#all,#full{background:#fffd}
+@media(prefers-reduced-motion:reduce){:root{transition:none}}
 </style>
 <div id="cover"><img src="icon-192.png" alt="" style="height:min(22vh,32vw);border-radius:24%;box-shadow:0 10px 32px #12363224"><h1>Henry's Math band</h1><button id="go">♫　开始演奏</button><button id="silent">静音进入</button><button id="installApp" style="display:none;border:1px solid #173b3950">安装到桌面</button></div>
 <main><header class="tools"><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
@@ -187,7 +201,26 @@ const names='Plus|Minus|Times|Divide|Compare|Fraction|Percent|Square|Square Root
 let lab=true,entered=0,order=[0,1,2,3,7,8,38,39,40,9,13,14,41,42,15,43,16,17,18,5,6,29,44,11,12,10,32,36,33,4,34,35,19,37,20,31,21,22,23,24,25,26,27,28,30]
 const pairs=[[0,1],[2,3],[7,8],[38,39,40],[14,41,42],[11,12],[16,17,18],[23,24],[27,28],[34,35]]
 function nextPair(){let group=pairs.find(row=>row.includes(i));return group?group[(group.indexOf(i)+1)%group.length]:null}
-const theme=[['#949691','#fcfdfb'],['#817f7d','#fafafa'],['#7187ac','#e3efff'],['#ae5859','#ffb8b5'],['#a68b48','#ffedae'],['#8271a9','#ede5ff'],['#609187','#ddfff5']]
+const stageColors=[
+ ['#858884','#fcfdfa','#16483f','#edf2ed'],
+ ['#646975','#e6e8ee','#263b63','#d6dae5'],
+ ['#353e80','#e1e6ff','#172869','#b0bbee'],
+ ['#a34046','#ffbfbc','#7e1128','#ff9696'],
+ ['#967022','#fff0b4','#683b03','#ffdc79'],
+ ['#69349e','#ede0ff','#4d1874','#d1adfb'],
+ ['#277974','#dcfaf3','#004e48','#91e2cd'],
+ ['#346499','#e0f3ff','#073b72','#8ecbff'],
+ ['#9d5337','#ffdfc6','#792d0d','#ffb477'],
+ ['#507846','#e4f5d5','#254c1a','#bde294']]
+const stageMap=[0,1,0,0,7,6,2,7,1,5,6,1,5,8,4,7,2,7,5,3,4,5,2,7,6,1,9,6,7,8,7,3,2,5,7,7,2,4,6,7,8,4,8,2,6]
+let currentStage=-1
+function paintStage(){
+ if(currentStage===i)return
+ currentStage=i
+ const [edge,mid,accent,light]=stageColors[stageMap[i]],style=document.documentElement.style
+ for(const [k,v] of Object.entries({edge,mid,accent,light,glow:i===19?'#ed3838':i===37?'#ffac00':'transparent'}))style.setProperty('--'+k,v)
+}
+
 function glyph(){
 let bar=(x,y,u,v,w=25)=>L(x,y,u,v,'black',w),dot=(x,y,r)=>O(x,y,r,'black',0),h=bar(-109,0,109,0),sym=D[i][0],bits
 switch(i){
@@ -210,9 +243,7 @@ return '<g stroke-linecap="butt" stroke-linejoin="miter">'+bits.map((v,k)=>'<g i
 function render(){
 portrait=innerWidth<=innerHeight
 let {g,q,v,desc,eq}=art(),p=portrait,ex=true
-let [edge,mid]=i<4?['#a6b9b6','#fafdfb']:i>=16&&i<=18?['#95aebc','#f4faff']:['#91b2af','#f6fcfa']
-let style=document.documentElement.style
-style.setProperty('--edge',edge);style.setProperty('--mid',mid);style.setProperty('--glow',i===19?'#ff0000':i===37?'#ffb000':'transparent')
+paintStage()
 $('en').textContent=names[i];$('cn').textContent=D[i][1]
 let to=nextPair();$('mode').hidden=to===null;if(to!==null)$('mode').textContent='换看'+D[to][1]
 $("en").style.fontSize="";let ew=document.createRange();ew.selectNodeContents($("en"));let maxWidth=portrait?innerWidth*.94:innerWidth-2*document.querySelector("nav").offsetWidth-innerWidth*.06;if(ew.getBoundingClientRect().width>maxWidth)$("en").style.fontSize=Math.max(15,parseFloat(getComputedStyle($("en")).fontSize)*maxWidth/ew.getBoundingClientRect().width)+"px"

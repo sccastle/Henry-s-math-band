@@ -1,4 +1,4 @@
-const prefix='henry-math-band-'+self.registration.scope+'-',version=prefix+'4.0.1'
+const prefix='henry-math-band-'+self.registration.scope+'-',version=prefix+'4.1.0'
 const urls=['index.html','band.mp3','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','maskable.png']
 const absolute=s=>new URL(s,self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
