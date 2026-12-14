@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Henry's Math band · 更新</title>
+<style>body{margin:0;text-align:center;font:18px system-ui;color:#143b37;background:linear-gradient(#b9d9d3,#f6fcfa,#b9d9d3);display:grid;place-items:center;min-height:100dvh}main{padding:20px}img{border-radius:22%}a,button{display:inline-block;font:inherit;padding:12px 20px;border:0;border-radius:32px;background:#153c38;color:white;text-decoration:none;margin:6px}p{max-width:28em;line-height:1.65}</style>
+<main><img width="84" src="icon-192.png" alt=""><h2>Henry's Math band</h2><p id="status" role="status">正在连接新版…</p><button onclick="location.reload()">重试</button><a href="./">打开游戏</a></main>
+<script>
+const info=document.getElementById('status')
+async function refresh(){
+ if(!('serviceWorker' in navigator))throw Error()
+ const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+ reg.update().catch(()=>{})
+ for(let j=0;j<30;j++){
+  const chan=new MessageChannel()
+  let v=await new Promise(resolve=>{
+   chan.port1.onmessage=e=>resolve(e.data)
+   navigator.serviceWorker.controller?.postMessage('hmb-ready',[chan.port2])
+   setTimeout(()=>resolve(null),500)
+  })
+  chan.port1.close()
+  if(v){
+   const r=await fetch('./index.html?repair='+Date.now(),{cache:'no-store'})
+   const h=await r.text(),m=h.match(/name="hmb-version" content="([\d.]+)"/)
+   if(r.ok&&m){info.textContent='已启用 V'+m[1]+'，正在进入游戏…';location.replace('./?updated='+Date.now());return}
+  }
+ }
+ throw Error()
+}
+refresh().catch(()=>info.textContent='暂时没有连接到新版。请在安装游戏的同一个 Chrome 浏览器中联网重试。')
+</script></html>

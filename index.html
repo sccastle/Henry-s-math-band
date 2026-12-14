@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Henry's Math band</title><link rel="manifest" href="./manifest.webmanifest">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="hmb-version" content="4.2.0"><title>Henry's Math band</title><link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#103633">
 <meta name="apple-mobile-web-app-title" content="Henry's Math band">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,8 +76,14 @@ main:before{background:linear-gradient(180deg,transparent 22%,#ffffff14 22% 28%,
 #music,#all,#full{background:#fffd}
 @media(prefers-reduced-motion:reduce){:root{transition:none}}
 </style>
-<div id="cover"><img src="icon-192.png" alt="" style="height:min(22vh,32vw);border-radius:24%;box-shadow:0 10px 32px #12363224"><h1>Henry's Math band</h1><button id="go">♫　开始演奏</button><button id="silent">静音进入</button><button id="installApp" style="display:none;border:1px solid #173b3950">安装到桌面</button></div>
-<main><header class="tools"><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
+<style>
+ .hmbVersion,#cover .hmbVersion{font:600 14px Arial,sans-serif;letter-spacing:.02em;color:#123c38;height:36px;border:1px solid #143d3929;background:#ffffffab;padding:0 14px;pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:24px}
+ #cover .hmbVersion{position:absolute;top:2vh;right:2vw;height:40px}
+ .tools .hmbVersion{position:absolute;top:calc(100% - 1vh);left:2vw}
+ #hmbNotice{position:fixed;z-index:99;top:12%;left:50%;transform:translateX(-50%);background:#123c38;color:white;box-shadow:0 3px 18px #0002;padding:12px 18px;border-radius:26px;font:600 15px system-ui;text-align:center;width:max-content;max-width:86vw;pointer-events:none}
+ @media(max-width:650px){.tools .hmbVersion{font-size:11px;height:29px;padding:0 9px}}
+ </style><div hidden id="hmbNotice" role="status"></div><div id="cover"><button class="hmbVersion" title="检查更新">V4.2.0 · 检查更新</button><img src="icon-192.png" alt="" style="height:min(22vh,32vw);border-radius:24%;box-shadow:0 10px 32px #12363224"><h1>Henry's Math band</h1><button id="go">♫　开始演奏</button><button id="silent">静音进入</button><button id="installApp" style="display:none;border:1px solid #173b3950">安装到桌面</button></div>
+<main><header class="tools"><button class="hmbVersion" title="检查更新">V4.2.0 ↻</button><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
 <section><div id="title"><div id="en"></div><div id="cn"></div></div>
 <svg id="stage" role="img"></svg><button class="arrow" id="prev" aria-label="上一个"></button><button class="arrow" id="next" aria-label="下一个"></button><div id="formula"></div><button id="mode">看图解</button><div id="hint"></div><div id="keys"></div></section></main>
 <dialog id="menu"><header>选择乐队成员<button id="closeMenu">关闭 ×</button></header><div id="catalog"></div></dialog>
@@ -356,5 +362,41 @@ window.addEventListener('beforeinstallprompt',event=>{
 })
 $('installApp').onclick=async()=>{if(deferred){let p=deferred;deferred=null;$('installApp').style.display='none';await p.prompt()}}
 window.addEventListener('appinstalled',()=>{$('installApp').style.display='none'})
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn)
+const appVersion='4.2.0',versionButtons=document.querySelectorAll('.hmbVersion')
+let busy=false,latest='',lastCheck=0
+const notice=$('hmbNotice')
+let hideNotice
+function say(msg,sticky=false){
+ clearTimeout(hideNotice);notice.textContent=msg;notice.hidden=false
+ if(!sticky)hideNotice=setTimeout(()=>notice.hidden=true,3700)
+}
+function rank(v){return v.split('.').reduce((a,b)=>a*1000+Number(b),0)}
+function useUpdate(){location.replace('./?rev='+Date.now())}
+const regPromise='serviceWorker' in navigator?navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>null):Promise.resolve(null)
+async function checkVersion(manual=false){
+ if(manual&&latest){useUpdate();return}
+ if(busy)return
+ lastCheck=Date.now();busy=true
+ if(manual)say('当前 V'+appVersion+' · 检查中…',true)
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000)
+ try{
+  regPromise.then(reg=>reg?.update().catch(()=>{}))
+  const r=await fetch('./index.html?hmb='+Date.now(),{cache:'no-store',headers:{'X-HMB-Check':'1'},signal:ctrl.signal})
+  const html=await r.text(),v=html.match(/name="hmb-version" content="([0-9]+\.[0-9]+\.[0-9]+)"/)?.[1]
+  if(!r.ok||!v||!html.includes('</html>')||r.redirected)throw Error()
+  if(rank(v)>rank(appVersion)){
+   latest=v
+   versionButtons.forEach(el=>el.textContent='更新至 V'+v)
+   if(manual||!$('cover').hidden){useUpdate();return}
+   say('新版 V'+v+' 已就绪，点版本号更新',true)
+  }else if(manual)say(rank(v)===rank(appVersion)?'已是最新版 V'+appVersion:'线上版本较旧，保留当前版本')
+ }catch{if(manual)say('没能连接更新服务，保留当前版本')}
+ finally{busy=false;clearTimeout(timer)}
+}
+versionButtons.forEach(el=>el.onclick=()=>checkVersion(true))
+function resumeCheck(){if(!document.hidden&&Date.now()-lastCheck>15000)checkVersion()}
+document.addEventListener('visibilitychange',resumeCheck)
+window.addEventListener('pageshow',e=>{if(e.persisted)resumeCheck()})
+window.addEventListener('online',()=>checkVersion())
+
 </script></html>
