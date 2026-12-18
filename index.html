@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="hmb-version" content="4.2.0"><title>Henry's Math band</title><link rel="manifest" href="./manifest.webmanifest">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="hmb-version" content="4.3.0"><title>Henry's Math band</title><link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#103633">
 <meta name="apple-mobile-web-app-title" content="Henry's Math band">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -82,9 +82,53 @@ main:before{background:linear-gradient(180deg,transparent 22%,#ffffff14 22% 28%,
  .tools .hmbVersion{position:absolute;top:calc(100% - 1vh);left:2vw}
  #hmbNotice{position:fixed;z-index:99;top:12%;left:50%;transform:translateX(-50%);background:#123c38;color:white;box-shadow:0 3px 18px #0002;padding:12px 18px;border-radius:26px;font:600 15px system-ui;text-align:center;width:max-content;max-width:86vw;pointer-events:none}
  @media(max-width:650px){.tools .hmbVersion{font-size:11px;height:29px;padding:0 9px}}
- </style><div hidden id="hmbNotice" role="status"></div><div id="cover"><button class="hmbVersion" title="检查更新">V4.2.0 · 检查更新</button><img src="icon-192.png" alt="" style="height:min(22vh,32vw);border-radius:24%;box-shadow:0 10px 32px #12363224"><h1>Henry's Math band</h1><button id="go">♫　开始演奏</button><button id="silent">静音进入</button><button id="installApp" style="display:none;border:1px solid #173b3950">安装到桌面</button></div>
-<main><header class="tools"><button class="hmbVersion" title="检查更新">V4.2.0 ↻</button><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
+ </style><div hidden id="hmbNotice" role="status"></div><div id="cover"><button class="hmbVersion" title="检查更新">V4.3.0 · 检查更新</button><img src="icon-192.png" alt="" style="height:min(22vh,32vw);border-radius:24%;box-shadow:0 10px 32px #12363224"><h1>Henry's Math band</h1><button id="go">♫　开始演奏</button><button id="tryE">新玩法　ε 靶心挑战</button><button id="silent">静音进入</button><button id="installApp" style="display:none;border:1px solid #173b3950">安装到桌面</button></div>
+<main><header class="tools"><button class="hmbVersion" title="检查更新">V4.3.0 ↻</button><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
 <section><div id="title"><div id="en"></div><div id="cn"></div></div>
+<style>
+#cover #tryE{border:1px solid #17444255;background:#ffffff75;color:#123e3b}
+#cover{gap:2.25vh}
+#cover #tryE:hover{background:white}
+#journey{position:absolute;inset:15% 8% 2%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#111e35;gap:1.1vh}
+#journey[hidden],.explore #formula,.explore #hint,.explore #stage,.explore #mode{display:none}
+#journey button{height:clamp(38px,6.1vh,60px);font-size:clamp(14px,min(2.5vh,2vw),23px);padding:0 clamp(10px,1.55vw,26px);font-weight:700;color:#15253d;border:1px solid #13264030;background:#fffc}
+#journey button[aria-pressed=true],#journey #run{background:var(--accent)!important;color:white}
+#journey nav{gap:.6vw}
+#scene{width:100%;min-height:0;flex:1;cursor:ns-resize}
+#scene text{font-family:Arial,'Noto Sans CJK SC',sans-serif}
+#scene .greek{font-family:Georgia,'Times New Roman',serif}
+#message{font-size:clamp(16px,min(3.45vh,3.2vw),34px);font-weight:750;text-align:center;line-height:1.35}
+#guide{font-size:clamp(13px,2.2vh,20px);font-weight:600;text-align:center;line-height:1.4;text-shadow:0 1px 3px #fff}
+#journey .controls{gap:1vw}
+#hit{animation:hit .85s ease-out;transform-origin:0 0}
+@keyframes hit{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.28)}}
+#hit{opacity:0}
+@media(max-aspect-ratio:1/1){
+ #journey{inset:18% 2% 2%;gap:1vh}
+ #journey button{font-size:clamp(13px,3.25vw,22px);padding:0 2.2vw;height:clamp(39px,5.5vh,62px)}
+ #journey nav{gap:1vw}
+ #guide{font-size:clamp(12px,3.1vw,20px)}
+ #message{font-size:clamp(16px,4.3vw,29px)}
+ .explore #title{top:8%;font-size:min(6vw,5vh)}
+ .explore #cn{font-size:min(4vw,2.4vh)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #journey{inset:15% 7% 1%;gap:.45vh}
+ #journey button{height:30px;font-size:13px}
+ #journey #message{font-size:15px}#guide{font-size:12px}
+ #cover{gap:1vh}#cover button{height:29px}
+ .explore #title{font-size:6.5vh}.explore #cn{font-size:3.6vh}
+}
+</style>
+<div id="journey" hidden>
+<nav id="concepts" aria-label="同一颗球，四种观察方法">
+<button data-view="45">ε 误差圈</button><button data-view="22">lim 极限</button><button data-view="46">δ 输入</button><button data-view="47">Δ 变化量</button>
+</nav>
+<svg id="scene" role="img"></svg>
+<div id="message"></div>
+<nav class="controls"><button id="restart">↺ 重来</button><button id="backStep">上一步</button><button id="run">暂停</button><button id="oneStep">下一步</button></nav>
+<div id="guide"></div>
+</div>
 <svg id="stage" role="img"></svg><button class="arrow" id="prev" aria-label="上一个"></button><button class="arrow" id="next" aria-label="下一个"></button><div id="formula"></div><button id="mode">看图解</button><div id="hint"></div><div id="keys"></div></section></main>
 <dialog id="menu"><header>选择乐队成员<button id="closeMenu">关闭 ×</button></header><div id="catalog"></div></dialog>
 <audio loop preload="auto" id="song" src="./band.mp3"></audio>
@@ -97,7 +141,7 @@ const D=[
 ['²','平方',4,1,31],['√','平方根',5,1,31],['³','立方',3,1,9],['|x|','绝对值',-4,-9,9],['2ⁿ','指数',4,0,9],['log','对数',5,0,9],
 ['∠','角',60,0,180],['π','圆周率',6,1,10],['△','勾股定理',3,1,10,4,1,10],['sin','正弦',30,0,360],['cos','余弦',60,0,360],['tan','正切',45,0,360],
 ['!','阶乘',5,0,9],['Σ','求和',5,1,15],['∞','无穷',4,1,14],['lim','极限',3,1,9],['d/dx','导数',3,0,9],['∫','积分',4,0,9],
-['x','未知数',4,0,20,3,0,20],['∈','属于',4,1,9],['∪','并集',2,0,4],['∩','交集',2,0,4],['P','概率',3,0,10],['→','向量',4,-6,6,3,-4,4],['∏','连乘',3,1,6],['=','等于',5,0,99],['≈','约等于',5,2,99],['＞','大于',5,1,99],['＜','小于',4,0,98],['≠','不等于',5,0,98],['$','超级阶乘',3,1,3],['A','长方形面积',6,1,14,4,1,10],['P','长方形周长',6,1,14,4,1,10],['△','三角形面积',6,1,14,4,1,10],['C','圆周长',5,1,10],['A','圆面积',5,1,10],['k','斜率',6,1,12,3,0,8],['x̄','平均数',4,0,12,8,0,12]]
+['x','未知数',4,0,20,3,0,20],['∈','属于',4,1,9],['∪','并集',2,0,4],['∩','交集',2,0,4],['P','概率',3,0,10],['→','向量',4,-6,6,3,-4,4],['∏','连乘',3,1,6],['=','等于',5,0,99],['≈','约等于',5,2,99],['＞','大于',5,1,99],['＜','小于',4,0,98],['≠','不等于',5,0,98],['$','超级阶乘',3,1,3],['A','长方形面积',6,1,14,4,1,10],['P','长方形周长',6,1,14,4,1,10],['△','三角形面积',6,1,14,4,1,10],['C','圆周长',5,1,10],['A','圆面积',5,1,10],['k','斜率',6,1,12,3,0,8],['x̄','平均数',4,0,12,8,0,12],['ε','伊普西隆',1,1,6],['δ','小写德尔塔',1,1,6],['Δ','变化量',0,0,22]]
 let i=0,a,b,drag=null,show=true,born=0,portrait,answer,started=false
 const T=(x,y,t,size=26,fill=ink,weight=800)=>`<text x="${x}" y="${y}" text-anchor="middle" dy=".34em" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`,
 P=(d,f='none',w=4,c=ink)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`,
@@ -203,8 +247,8 @@ case 29:q='P(深色球)';v=a*10+'%';g=rep(10,j=>O(76+j%5*72,81+78*Math.floor(j/5
 case 30:q='位移';v='('+a+', '+b+')';g=rep(13,j=>L(70+j*25,20,70+j*25,220,'#cec9b9',2))+rep(9,j=>L(70,20+j*25,370,20+j*25,'#cec9b9',2))+O(220,120,7,ink)+L(220,120,220+a*25,120-b*25,red,7)+(a||b?`<g transform="translate(${220+a*25} ${120-b*25}) rotate(${Math.atan2(-b,a)*180/pi})">`+P('M6 0L-16 -10V10Z',red,2)+'</g>':'');desc='向右和向上为正，箭头指向终点';break
 }
 return {g,q,v,desc,eq}}
-const names='Plus|Minus|Times|Divide|Compare|Fraction|Percent|Square|Square Root|Cube|Absolute Value|Power|Logarithm|Angle|Pi|Pythagoras|Sine|Cosine|Tangent|Factorial|Summation|Infinity|Limit|Derivative|Integral|Unknown|Belongs To|Union|Intersection|Probability|Vector|Product|Equals|Approximately|Greater Than|Less Than|Not Equal|Super Factorial|Rectangle Area|Perimeter|Triangle Area|Circumference|Circle Area|Slope|Mean'.split('|')
-let lab=true,entered=0,order=[0,1,2,3,7,8,38,39,40,9,13,14,41,42,15,43,16,17,18,5,6,29,44,11,12,10,32,36,33,4,34,35,19,37,20,31,21,22,23,24,25,26,27,28,30]
+const names='Plus|Minus|Times|Divide|Compare|Fraction|Percent|Square|Square Root|Cube|Absolute Value|Power|Logarithm|Angle|Pi|Pythagoras|Sine|Cosine|Tangent|Factorial|Summation|Infinity|Limit|Derivative|Integral|Unknown|Belongs To|Union|Intersection|Probability|Vector|Product|Equals|Approximately|Greater Than|Less Than|Not Equal|Super Factorial|Rectangle Area|Perimeter|Triangle Area|Circumference|Circle Area|Slope|Mean|Epsilon|Delta|Delta'.split('|')
+let lab=true,entered=0,order=[0,1,2,3,7,8,38,39,40,9,13,14,41,42,15,43,16,17,18,5,6,29,44,11,12,10,32,36,33,4,34,35,19,37,20,31,21,45,22,46,47,23,24,25,26,27,28,30]
 const pairs=[[0,1],[2,3],[7,8],[38,39,40],[14,41,42],[11,12],[16,17,18],[23,24],[27,28],[34,35]]
 function nextPair(){let group=pairs.find(row=>row.includes(i));return group?group[(group.indexOf(i)+1)%group.length]:null}
 const stageColors=[
@@ -218,7 +262,7 @@ const stageColors=[
  ['#346499','#e0f3ff','#073b72','#8ecbff'],
  ['#9d5337','#ffdfc6','#792d0d','#ffb477'],
  ['#507846','#e4f5d5','#254c1a','#bde294']]
-const stageMap=[0,1,0,0,7,6,2,7,1,5,6,1,5,8,4,7,2,7,5,3,4,5,2,7,6,1,9,6,7,8,7,3,2,5,7,7,2,4,6,7,8,4,8,2,6]
+const stageMap=[0,1,0,0,7,6,2,7,1,5,6,1,5,8,4,7,2,7,5,3,4,5,2,7,6,1,9,6,7,8,7,3,2,5,7,7,2,4,6,7,8,4,8,2,6,6,5,8]
 let currentStage=-1
 function paintStage(){
  if(currentStage===i)return
@@ -246,7 +290,164 @@ bits=[`<text text-anchor="middle" dominant-baseline="central" y="-8" fill="black
 }
 return '<g stroke-linecap="butt" stroke-linejoin="miter">'+bits.map((v,k)=>'<g id="piece'+k+'">'+v+'</g>').join('')+'</g>'
 }
+// One metre to the bullseye. After n moves the distance is exactly 1/2^n.
+const inLab=j=>[22,45,46,47].includes(j)
+const game={digits:1,n:0,playing:false,clock:0,last:0,from:0,slide:1}
+const precision=()=>10**(-game.digits)
+const enters=()=>Math.floor(game.digits*Math.log2(10))+1
+const lastStep=()=>Math.max(22,enters()+2)
+const dec=x=>x.toFixed(8).replace(/0+$/,'').replace(/\.$/,'')
+const fraction=n=>n===0?'1':'1/'+(2**n).toLocaleString('en-US')
+const clampStep=n=>Math.min(lastStep(),Math.max(0,n))
+function targetZoom(n){
+ const k=enters()
+ if(n>=k)return Math.max(10**game.digits,2**(n-3))
+ return 2**(n===k-1?n:2*Math.floor(n/2))
+}
+function resetRun(){
+ Object.assign(game,{n:0,from:0,clock:0,last:0,slide:1,playing:true})
+ drawLab()
+}
+function jump(n,animate=false){
+ const next=clampStep(n)
+ game.from=animate?game.n:next
+ game.n=next;game.slide=animate?0:1;game.clock=0
+ if(!animate)game.playing=false
+ if(next===enters()+2||next===lastStep())game.playing=false
+ drawLab()
+}
+function setPrecision(d){
+ game.digits=Math.max(1,Math.min(6,d))
+ game.slide=1;game.from=game.n;game.clock=0
+ drawLab()
+}
+function interactLab(base,dy){
+ if(i===22||i===47)jump(base+Math.round(dy/27))
+ else {const level=base-Math.round(dy/65);if(level!==game.digits)setPrecision(level)}
+}
+function beginLab(previous){
+ if(!inLab(previous)){game.digits=1;Object.assign(game,{n:0,clock:0,from:0,slide:1,playing:true})}
+ game.last=0
+}
+$('concepts').onclick=e=>{let el=e.target.closest('button');if(el)select(+el.dataset.view)}
+$('restart').onclick=resetRun
+$('backStep').onclick=()=>jump(game.n-1)
+$('oneStep').onclick=()=>jump(game.n+1)
+$('run').onclick=()=>{
+ if(!game.playing&&game.n>=lastStep())return resetRun()
+ game.playing=!game.playing;game.last=0;drawLab()
+}
+function labGraphic(){
+ const accent='var(--accent)',n=game.n,eps=precision(),won=n>=enters()
+ const band=won?'#047c64':accent
+ let rings=O(0,0,149,'#ffffff8c',1.5,'#23335638')+O(0,0,138,'white',2,'#17294a55')
+ rings+=rep(60,j=>{
+  let t=j*pi/30,r=j%5===0?126:132
+  return L(r*Math.cos(t),r*Math.sin(t),137*Math.cos(t),137*Math.sin(t),'#21315373',j%5===0?2.2:1)})
+ rings+=rep(3,k=>O(0,0,31*(k+1),'none',1.2,'#24365725'))
+ rings+=L(0,-121,0,121,'#192f462b',1.5)+L(-121,0,121,0,'#192f462b',1.5)
+ const disk=(id,col,opacity)=>'<circle id="'+id+'" fill="'+col+'" fill-opacity="'+opacity+'" stroke="'+col+'" stroke-width="2.8" stroke-dasharray="7 4"/>'
+ const ball='<defs><radialGradient id="berry" cx=".32" cy=".25" r=".76"><stop stop-color="#fff1aa"/><stop offset=".48" stop-color="#ff9348"/><stop offset="1" stop-color="#e94730"/></radialGradient></defs><g id="orb">'+O(0,1,12,'#13264323',0)+O(0,0,9.5,'url(#berry)',2,'#80301d')+O(-3,-3,2.5,'white',0)+O(0,0,2.3,'#69270f',0)+'</g>'
+ const icon=O(-48,-169,8,'none',2,ink)+L(-42,-163,-36,-157,ink,2.8)
+ let picture=''
+ if(i===46){
+  // Parallel scales with the same unit. The output is twice the input.
+  picture=R(-204,-132,408,261,'#ffffffa8',26,0)
+  for(let k=0;k<2;k++){
+   let y=-54+k*119
+   picture+=T(0,y-35,(k?'输出  ε = ':'输入  δ = ')+dec(eps/(k?1:2)),22,k?'#00594f':accent)
+   picture+=L(-159,y,159,y,'#152f4738',8)+
+   '<rect id="lane'+k+'" y="'+(y-14)+'" height="28" rx="5" fill="'+(k?'#007b68':accent)+'" fill-opacity=".22"/>'+
+   '<g id="bounds'+k+'">'+L(0,y-17,0,y+17,k?'#007b68':accent,3)+'</g><use href="#bounds'+k+'" transform="scale(-1 1)"/>'+
+   L(0,y-9,0,y+9,ink,2)+T(0,y+28,'0',15)+
+   '<circle id="point'+k+'" cy="'+y+'" r="8" fill="#ff7740" stroke="#7b3625" stroke-width="2"/>'
+  }
+  picture+=T(164,5,'× 2 ↓',19,ink)
+ }else if(i===47){
+  picture=R(-212,-125,424,250,'#ffffffa8',25,0)
+  const start=-167,end=167,mid=n?0:start
+  picture+=T(0,-82,n?'第 '+n+' 步，走完剩下的一半':'从这里出发',23,accent)
+  picture+=L(start,0,end,0,'#c5ccd2',8)+L(start,0,mid,0,accent,9)+O(start,0,8,'white',3,accent)+O(end,0,7,ink,0)
+  picture+=T(start,35,n?'上一步':'起点',18)+T(end,35,'靶心',18)+T(0,83,'还差 '+fraction(n)+' 米',22,ink)
+  if(n)picture+=T(-84,-31,'走过',18,accent)+T(84,-31,'剩下',18,ink)
+  picture+=ball
+ }else{
+  picture=rings+disk('ring',band,won?.22:.13)
+  if(won&&n===enters())picture+='<g id="hit">'+O(0,0,110,'none',6,'#13c79c')+'</g>'
+  if(targetZoom(n)*eps*120<5)picture+=T(0,54,'圈很小，放大看',17,accent)
+  if(targetZoom(n)*eps*120>138)picture+=T(0,54,'圈比画面还大',17,band)
+  picture+=L(-6,0,6,0,ink,2)+L(0,-6,0,6,ink,2)+O(0,0,3,ink,0)
+  picture+='<path id="trail" stroke="#ba4d28" stroke-width="2.3" stroke-dasharray="4 4" fill="none"/>'+ball
+ }
+ const zoomLabel=i===47?T(0,-166,'把这一步放大看',19,ink):icon+'<text id="zoomText" x="-23" y="-161" font-size="18" fill="'+ink+'" font-weight="700"></text>'
+ return picture+zoomLabel
+}
+function drawLab(){
+ if(!inLab(i))return
+ const p=innerWidth<=innerHeight,n=game.n,k=enters(),won=n>=k,e=precision(),scene=$('scene')
+ const val=i===45?'ε = '+dec(e)+' 米':i===46?'δ = '+dec(e/2):i===47?'Δs = '+(n?fraction(n):'0')+' 米':'还差 '+fraction(n)+' 米'
+ const note=i===45?'圈的半径':i===46?'输出误差是输入的 2 倍':i===47?'这一步走了多远':'每步走剩下的一半'
+ const label=i===45?'伊普西隆':i===46?'小写德尔塔':i===47?'大写德尔塔':'极限'
+ $('en').textContent=names[i];$('en').style.fontSize='';$('cn').textContent=label
+ $('mode').hidden=true
+ const msg=i===46?'输入与 0 的距离小于 δ，输出与 0 的距离就小于 ε':i===47?(n?'走过的距离和剩下的距离一样长':'点下一步，看看小球走了多远'):i===22?'走过的距离越来越接近 1 米，还差一点点':game.digits===6&&drag?'ε 还能更小，但必须大于 0':won?'球心进圈啦！再走几步，也一直在圈里':'每次走一半，第几步能进圈？'
+ $('message').textContent=msg
+ $('guide').textContent=(i===22||i===47?'上下滑动选步数':i===46?'上下滑动改变允许误差':'向下滑动缩小 ε，向上放宽')+'　·　轻点舞台重来'
+ $('run').textContent=game.playing?'暂停':n>=lastStep()?'重播':'继续'
+ $('backStep').disabled=n===0;$('oneStep').disabled=n>=lastStep()
+ for(const btn of $('concepts').children)btn.setAttribute('aria-pressed',+btn.dataset.view===i)
+ const state=i===47?'第 '+n+' 步':won?(n===k?'第 '+k+' 步首次进圈':'第 '+n+' 步 · 仍在圈内'):'第 '+n+' 步'
+ const sub=i===46?(won?'两个点都在范围内':'橙点还在范围外'):i===47?'起点到靶心共 1 米':i===22?(n?'已走 1 − '+fraction(n)+' 米':'从 0 米出发'):'还差 '+fraction(n)+' 米'
+ const col=won&&i!==47?'#00654d':'var(--accent)'
+ const actor=G(0,0,'<g id="actor">'+glyph()+'</g>',p?.57:.75)
+ const counter=R(-104,-20,208,40,won&&i!==47?'#b6f4d9':'#ffffffbe',20,0)+T(0,0,state,20,col)
+ let left=p?G(136,88,actor)+T(367,33,note,19)+T(367,79,val,Math.min(33,361/val.length),col)+T(367,123,sub,Math.min(21,342/sub.length),ink):G(243,140,actor)+T(243,260,note,21)+T(243,304,val,Math.min(41,527/val.length),col)+T(243,352,sub,24,ink)
+ const cx=p?280:703,cy=p?377:201
+ scene.setAttribute('viewBox',p?'0 0 560 610':'0 0 1000 450')
+ scene.setAttribute('aria-label',label+'，'+val+'，第 '+n+' 步，'+sub+'，'+msg)
+ scene.innerHTML=left+G(cx,cy,labGraphic(),p?1:1.03)+G(cx,p?570:402,counter)
+ $('formula').innerHTML='<span id="reply"></span>'
+ updateLens()
+}
+function updateLens(){
+ const n=game.n,t=1-(1-Math.min(1,game.slide*1.8))**3
+ const d=2**(-game.from)*(1-t)+2**(-n)*t
+ const f=Math.max(0,(game.slide-.56)/.44)
+ const zoom=targetZoom(game.from)+(targetZoom(n)-targetZoom(game.from))*f*f*(3-2*f),scale=120*zoom
+ const eps=precision()
+ if(i===47){$('orb').setAttribute('transform','translate('+(n?-167*(1-t):-167)+' 0)');return}
+ $('zoomText').textContent='× '+Math.round(zoom).toLocaleString('en-US')
+ if(i===46){
+  for(let k=0;k<2;k++){
+   const size=scale/(k?1:2),span=Math.min(159,size*eps)
+   $('lane'+k).setAttribute('x',-span);$('lane'+k).setAttribute('width',2*span)
+   $('bounds'+k).setAttribute('transform','translate('+span+' 0)')
+   $('bounds'+k).style.display=size*eps>159?'none':''
+   $('point'+k).setAttribute('cx',d*size)
+  }
+ }else{
+  $('ring').setAttribute('r',Math.min(138,scale*eps))
+  $('ring').style.stroke=scale*eps>138?'none':''
+  $('orb').setAttribute('transform','translate('+(-scale*d)+' 0)')
+  $('trail').setAttribute('d','M'+(-scale*d)+' 0H0')
+ }
+}
+function advanceLab(now){
+ const elapsed=game.last?Math.min(80,now-game.last):0
+ game.last=now
+ if(drag||!$('cover').hidden||$('menu').open||document.hidden)return
+ if(game.slide<1){game.slide=Math.min(1,game.slide+elapsed/495);updateLens()}
+ if(!game.playing)return
+ game.clock+=elapsed
+ if(game.clock>=(game.n===enters()?1300:game.n<3?880:650))jump(game.n+1,true)
+}
+
 function render(){
+ document.querySelector('main').classList.toggle('explore',inLab(i))
+ $('journey').hidden=!inLab(i)
+ if(inLab(i)){portrait=innerWidth<=innerHeight;S.replaceChildren();paintStage();drawLab();return}
+ $('scene').replaceChildren()
+
 portrait=innerWidth<=innerHeight
 let {g,q,v,desc,eq}=art(),p=portrait,ex=true
 paintStage()
@@ -281,6 +482,7 @@ else if(last===34&&i===35)a=old-1
 else if(last===35&&i===34)a=old+1
 else{a=Math.max(D[i][3],Math.min(old,D[i][4]));if(b!==undefined)b=other}
 }
+if(inLab(i))beginLab(last)
 show=true;born=performance.now();drag=null
 let start=Math.min(Math.floor(i/7)*7,D.length-7)
 $('keys').innerHTML=rep(7,k=>`<button aria-label="${D[start+k][1]}" data-id="${start+k}" style="background:${start+k===i?C(i):'#fffef8'}">${D[start+k][0]==='<>'?'≶':D[start+k][0]}</button>`)
@@ -316,30 +518,45 @@ $('music').onclick=()=>{if(song.paused)play();else{pending=false;song.pause()}}
 function unlock(){}
 S.parentElement.onpointerdown=e=>{
 if(drag||e.target.closest("button"))return;unlock();S.parentElement.setPointerCapture(e.pointerId)
+if(inLab(i)){
+ drag={id:e.pointerId,y:e.clientY,base:i===22||i===47?game.n:game.digits,moved:false,resume:game.playing}
+ return
+}
 let second=b!==undefined&&e.clientX>innerWidth/2
 drag={id:e.pointerId,y:e.clientY,second,base:second?b:a,moved:false};show=false;render()}
 S.parentElement.onpointermove=e=>{
 if(!drag||drag.id!==e.pointerId)return
-let dy=(drag.y-e.clientY)*600/S.clientHeight
+let dy=(drag.y-e.clientY)*600/(inLab(i)?Math.max(260,innerHeight*.63):S.clientHeight)
 if(!drag.moved&&Math.abs(dy)<5)return
+if(inLab(i)){if(!drag.moved&&Math.abs(e.clientY-drag.y)<7)return;drag.moved=true;interactLab(drag.base,dy);return}
 let first=!drag.moved;drag.moved=true
 let delta=[13,16,17,18].includes(i)?dy*.75:i===6?dy/4:dy/19
 if(i<3&&Math.abs(dy)>150)delta+=Math.sign(dy)*((Math.abs(dy)-150)/20)**2
 let before=a,prior=b;change(drag.second,drag.base+Math.round(delta));if(first||a!==before||prior!==b)render()}
 S.parentElement.onpointerup=S.parentElement.onpointercancel=e=>{
 if(!drag||drag.id!==e.pointerId)return
+if(inLab(i)){
+ const action=drag;drag=null
+ if(!action.moved&&e.type==='pointerup')resetRun()
+ else{if(i===45||i===46)game.playing=game.n<enters()||action.resume&&game.n<enters()+2;drawLab()}
+ return
+}
 if(!drag.moved&&e.type==='pointerup')tap()
 drag=null;show=true;born=performance.now();render()}
 for(let k of [-1,1]){let el=$(k<0?'prev':'next');el.innerHTML='<svg width="28" viewBox="0 0 32 32" stroke-linecap="round" stroke-linejoin="round">'+P(k<0?'M21 5L10 16L21 27':'M11 5L22 16L11 27','none',5)+'</svg>';el.onclick=()=>{unlock();step(k)}}
-$('catalog').innerHTML=[['算一算',0,7],['数与运算',7,13],['图形与角度',13,19],['排列、累加与变化',19,25],['代数、集合与概率',25,32],['更多符号',32,38],['测量与变化',38,D.length]].map(([title,s,end])=>title+'<div class="list">'+rep(end-s,k=>`<button data-id="${s+k}" style="background:${C(s+k)}"><b>${s+k===4?'≶':D[s+k][0]}</b>${D[s+k][1]}</button>`)+'</div>').join('')
+$('catalog').innerHTML=[['算一算',0,7],['数与运算',7,13],['图形与角度',13,19],['排列、累加与变化',19,25],['代数、集合与概率',25,32],['更多符号',32,38],['测量与变化',38,45]].map(([title,s,end])=>title+'<div class="list">'+rep(end-s,k=>`<button data-id="${s+k}" style="background:${C(s+k)}"><b>${s+k===4?'≶':D[s+k][0]}</b>${D[s+k][1]}</button>`)+'</div>').join('')
+$('catalog').insertAdjacentHTML('afterbegin','靶心挑战 · 同一颗球，四种看法<div class="list">'+[45,22,46,47].map(j=>'<button data-id="'+j+'"><b>'+D[j][0]+'</b>'+D[j][1]+'</button>').join('')+'</div>')
 $('keys').onclick=$('catalog').onclick=e=>{let el=e.target.closest('button');if(el){unlock();$('menu').close();select(+el.dataset.id)}}
 $('all').onclick=()=>$('menu').showModal()
 $('closeMenu').onclick=()=>$('menu').close()
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('hint').textContent='此浏览器不支持全屏，试试横屏玩吧'}}
-onresize=render;onkeydown=e=>{if(!$('cover').hidden||$('menu').open)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight')step(e.key==='ArrowLeft'?-1:1);if(e.key==='ArrowUp'||e.key==='ArrowDown'){change(false,a+(e.key==='ArrowUp'?1:-1));born=performance.now();render()}}
-select(0)
+onresize=render;onkeydown=e=>{if(!$('cover').hidden||$('menu').open)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight')step(e.key==='ArrowLeft'?-1:1);if(e.key==='ArrowUp'||e.key==='ArrowDown'){if(inLab(i)){interactLab(i===22||i===47?game.n:game.digits,e.key==='ArrowUp'?38:-38);if(i===45||i===46)game.playing=game.n<enters();drawLab();return}change(false,a+(e.key==='ArrowUp'?1:-1));born=performance.now();render()}}
+$('tryE').onclick=()=>{select(45);play()}
+select(location.hash==='#epsilon'?45:0)
 function dance(t){
-let time=song.paused?t/1000:song.currentTime,phase=time/.75,u=phase*pi,z=Math.abs(Math.sin(u)),ex=true,m=drag?.12:.43,age=Math.min(1,(t-entered)/400),bounce=Math.max(0,1-(t-born)/960),beat=Math.sin(2*u),sway=Math.sin(u*.5),accent=Math.pow(Math.abs(Math.cos(u*.5)),8),amplitude=portrait?64:144
+ if(inLab(i))advanceLab(t)
+
+let time=song.paused?t/1000:song.currentTime,phase=time/.75,u=phase*pi,z=Math.abs(Math.sin(u)),ex=true,m=drag?.12:inLab(i)?.22:.43,age=Math.min(1,(t-entered)/400),bounce=Math.max(0,1-(t-born)/960),beat=Math.sin(2*u),sway=Math.sin(u*.5),accent=Math.pow(Math.abs(Math.cos(u*.5)),8),amplitude=portrait?64:144
 let x=m*amplitude*sway*(i===19||i===37?1.15:.57),y=m*(30-62*z),rotation=m*((i===37?49:i===19?29:15)*Math.sin(u)+beat*5),scale=(1+.074*beat*m)*(.58+.42*age)
 $('actor').setAttribute('transform',`translate(${x} ${y}) rotate(${rotation}) scale(${scale} ${scale*(1-.085*m*(1-z))})`)
 for(let j=0;j<3;j++){
@@ -362,7 +579,7 @@ window.addEventListener('beforeinstallprompt',event=>{
 })
 $('installApp').onclick=async()=>{if(deferred){let p=deferred;deferred=null;$('installApp').style.display='none';await p.prompt()}}
 window.addEventListener('appinstalled',()=>{$('installApp').style.display='none'})
-const appVersion='4.2.0',versionButtons=document.querySelectorAll('.hmbVersion')
+const appVersion='4.3.0',versionButtons=document.querySelectorAll('.hmbVersion')
 let busy=false,latest='',lastCheck=0
 const notice=$('hmbNotice')
 let hideNotice

@@ -1,4 +1,4 @@
-const scope=self.registration.scope,prefix='henry-math-band-'+scope+'-',version=prefix+'4.2.0'
+const scope=self.registration.scope,prefix='henry-math-band-'+scope+'-',version=prefix+'4.3.0'
 const urls=['band.mp3','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','maskable.png']
 const absolute=s=>new URL(s,scope).href,home=absolute('index.html')
 const stamp=s=>{const m=s.match(/<meta name="hmb-version" content="(\d+)\.(\d+)\.(\d+)">/);return m?+m[1]*1e6 + +m[2]*1e3 + +m[3]:0}
@@ -34,7 +34,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  }))
  for(const k of old)await caches.delete(k)
 })()))
-self.addEventListener('message',e=>{if(e.data==='hmb-ready')e.ports[0]?.postMessage('4.2.0')})
+self.addEventListener('message',e=>{if(e.data==='hmb-ready')e.ports[0]?.postMessage('4.3.0')})
 self.addEventListener('fetch',e=>{
  const req=e.request,u=new URL(req.url)
  if(req.method!=='GET'||req.headers.has('X-HMB-Check'))return
