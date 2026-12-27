@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="hmb-version" content="4.3.2"><title>Henry's Math Band</title><link rel="manifest" href="./manifest.webmanifest">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="hmb-version" content="4.4.0"><title>Henry's Math Band</title><link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#103633">
 <meta name="apple-mobile-web-app-title" content="Henry's Math Band">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -114,8 +114,14 @@ main:before{background:linear-gradient(180deg,transparent 22%,#ffffff14 22% 28%,
  .tools .hmbVersion{position:absolute;top:calc(100% - 1vh);left:2vw}
  #hmbNotice{position:fixed;z-index:99;top:12%;left:50%;transform:translateX(-50%);background:#123c38;color:white;box-shadow:0 3px 18px #0002;padding:12px 18px;border-radius:26px;font:600 15px system-ui;text-align:center;width:max-content;max-width:86vw;pointer-events:none}
  @media(max-width:650px){.tools .hmbVersion{font-size:11px;height:29px;padding:0 9px}}
- </style><div hidden id="hmbNotice" role="status"></div><div id="cover">
- <button class="hmbVersion" title="检查更新">V4.3.2 · 检查更新</button>
+ @media(max-aspect-ratio:1/1){#title{top:max(10.5%,calc(2vh + 81px));font-size:min(7.4vw,5vh)}}
+#catalog{font-weight:650}
+#catalog button{min-width:0;line-height:1.2}
+#catalog .list:first-of-type button{background:#dceeea!important}
+#catalog button b{font-family:Arial,'DejaVu Sans',sans-serif}
+@media(max-width:520px){#menu{padding:13px}.list{gap:7px}.list button{font-size:12px}.list b{font-size:22px}}
+</style><div hidden id="hmbNotice" role="status"></div><div id="cover">
+ <button class="hmbVersion" title="检查更新">V4.4.0 · 检查更新</button>
  <img id="coverArt" src="cover-henry.webp" width="3072" height="2048" fetchpriority="high" alt="Henry 手绘的彩色数学符号" onerror="this.hidden=true">
  <div id="coverActions">
   <h1>Henry’s <span>Math Band<svg aria-hidden="true" viewBox="0 0 240 14" preserveAspectRatio="none"><path fill="currentColor" d="M2 9Q110 -5 235 6Q243 8 235 10Q113 5 6 14Q-2 14 2 9"/></svg></span></h1>
@@ -124,7 +130,7 @@ main:before{background:linear-gradient(180deg,transparent 22%,#ffffff14 22% 28%,
  </div>
  <button id="installApp" style="display:none;border:1px solid #173b3950">安装到桌面</button>
 </div>
-<main><header class="tools"><button class="hmbVersion" title="检查更新">V4.3.2 ↻</button><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
+<main><header class="tools"><button class="hmbVersion" title="检查更新">V4.4.0 ↻</button><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
 <section><div id="title"><div id="en"></div><div id="cn"></div></div>
 <svg id="stage" role="img"></svg><button class="arrow" id="prev" aria-label="上一个"></button><button class="arrow" id="next" aria-label="下一个"></button><div id="formula"></div><button id="mode">看图解</button><div id="hint"></div><div id="keys"></div></section></main>
 <dialog id="menu"><header>选择乐队成员<button id="closeMenu">关闭 ×</button></header><div id="catalog"></div></dialog>
@@ -139,7 +145,11 @@ const D=[
 ['∠','角',60,0,180],['π','圆周率',6,1,10],['△','勾股定理',3,1,10,4,1,10],['sin','正弦',30,0,360],['cos','余弦',60,0,360],['tan','正切',45,0,360],
 ['!','阶乘',5,0,9],['Σ','求和',5,1,15],['∞','无穷',4,1,14],['lim','极限',3,1,22],['d/dx','导数',3,0,9],['∫','积分',4,0,9],
 ['x','未知数',4,0,20,3,0,20],['∈','属于',4,1,9],['∪','并集',2,0,4],['∩','交集',2,0,4],['P','概率',3,0,10],['→','向量',4,-6,6,3,-4,4],['∏','连乘',3,1,6],['=','等于',5,0,99],['≈','约等于',5,2,99],['＞','大于',5,1,99],['＜','小于',4,0,98],['≠','不等于',5,0,98],['$','超级阶乘',3,1,3],['A','长方形面积',6,1,14,4,1,10],['P','长方形周长',6,1,14,4,1,10],['△','三角形面积',6,1,14,4,1,10],['C','圆周长',5,1,10],['A','圆面积',5,1,10],['k','斜率',6,1,12,3,0,8],['x̄','平均数',4,0,12,8,0,12],
-['ε','伊普西隆',6,1,6],['δ','小写德尔塔',5,1,10],['Δ','变化量',12,0,32,20,0,32]]
+['ε','伊普西隆',6,1,6],['δ','小写德尔塔',5,1,10],['Δ','变化量',12,0,32,20,0,32],
+['⇔','等价',7,3,12],['σ','西格玛',3,0,5],['※','特殊运算',3,1,9,4,1,9],['∽','相似',2,1,3],
+['α','阿尔法',30,20,115],['β','贝塔',45,20,120],['γ','伽马',105,25,115],['⌊⌉','四舍五入',37,0,99],
+['f∘g','函数复合',3,0,10],['¢','超级阶加',3,1,7],['∝','正比',2,1,6],['∅','空集',3,0,8],['ℵ','阿列夫',1,1,95]]
+let variation=0
 let i=0,a,b,drag=null,show=true,born=0,portrait,answer,started=false
 const T=(x,y,t,size=26,fill=ink,weight=800)=>`<text x="${x}" y="${y}" text-anchor="middle" dy=".34em" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`,
 P=(d,f='none',w=4,c=ink)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`,
@@ -215,7 +225,160 @@ function thermometer(x,temp,label,colour){
  +rep(7,j=>L(x+16,187-j*22.5,x+(j%2?24:30),187-j*22.5,ink,2))
  +O(x,201,20,colour,3)+T(x,247,temp+'°C',25)
 }
+// Plus 11 uses the same stage, gestures and answer reveal as the other symbols.
+const coral='#e7794c',gold='#ffbf54',jade='#00776c',violet='#7855a2'
+const triNum=n=>n*(n+1)/2
+const symbolHints=[
+ '↕ 改变右边的总数　·　松手看袋里有几颗',
+ '↕ 拉开或收拢三个点　·　松手看标准差',
+ '↕ 左右两边调数字　·　轻点换运算规则',
+ '↕ 改变放大倍数　·　松手看斜边',
+ '↕ 改变左下角　·　轻点换角度',
+ '↕ 改变右下角　·　轻点换角度',
+ '↕ 改变顶角　·　轻点换角度',
+ '↕ 移动小球　·　松手看它靠近哪个整数',
+ '↕ 改变输入　·　轻点交换两台机器',
+ '↕ 增减层数　·　松手数一数所有小球',
+ '↕ 改变自行车数量　·　松手数车轮',
+ '↕ 放入或取出葡萄　·　轻点拿走一颗',
+ '↕ 顺着数列找伙伴　·　轻点往后数'
+]
+const joinArrow=(x,y,w,c=ink)=>L(x,y,x+w-6,y,c,4)+P('M'+(x+w-12)+' '+(y-8)+'l12 8 -12 8Z',c,1,c)
+function triangleView(index,value){
+ const chosen=index-52
+ // A fixed neighbouring angle leaves one degree of freedom.
+ const angles=chosen===0?[value,45,135-value]:chosen===1?[30,value,150-value]:[150-value,30,value]
+ const rad=x=>x*pi/180
+ const [A,B,H]=angles.map(rad),leg=Math.sin(B)/Math.sin(H)
+ const x=leg*Math.cos(A),h=leg*Math.sin(A),lo=Math.min(0,x),hi=Math.max(1,x)
+ const z=Math.min(298/(hi-lo),165/h)
+ const ox=220-z*(hi+lo)/2,oy=125+h*z/2
+ const pts=[[ox,oy],[ox+z,oy],[ox+x*z,oy-h*z]]
+ const names=['α','β','γ']
+ let g=P('M'+pts.map(p=>p.join(' ')).join('L')+'Z','#ffffff9c',4)
+ for(let k=0;k<3;k++){
+  const [cx,cy]=pts[k],p=pts[(k+1)%3],r=pts[(k+2)%3]
+  const radius=Math.min(34,.33*Math.hypot(p[0]-cx,p[1]-cy),.33*Math.hypot(r[0]-cx,r[1]-cy))
+  const start=Math.atan2(p[1]-cy,p[0]-cx),end=start-rad(angles[k])
+  const wedge='M'+cx+' '+cy+'l'+radius*Math.cos(start)+' '+radius*Math.sin(start)+' A'+radius+' '+radius+' 0 0 0 '+(cx+radius*Math.cos(end))+' '+(cy+radius*Math.sin(end))+'Z'
+  const color=k===chosen?'var(--accent)':ink
+  g+=P(wedge,k===chosen?gold:mint,2,color)+O(cx,cy,3,color,0)
+  const label=names[k]+' '+angles[k]+'°'
+  g+=T(k===0?cx-12:k===1?cx+12:cx,cy+(k===2?-24:25),label,k===chosen?25:20,color)
+ }
+ return {angles,g}
+}
+function plusStage(){
+ let q,v,g='',desc,eq='='
+ switch(i){
+ case 48:{
+  const bag=a-2
+  g=T(220,8,'两边一样多',23)
+  g+=P('M44 72Q22 91 28 154Q29 174 68 174Q107 174 108 154Q114 91 92 72L100 52H36Z','#ffda88',3)
+  g+=L(42,74,94,74,ink,5)+(show?rep(bag,k=>O(68+(k%3-1)*19,123+(Math.floor(k/3)-(Math.ceil(bag/3)-1)/2)*19,7,blue,1.4)):T(68,123,'x',42))
+  g+=T(137,119,'+',32)+O(174,103,12,coral)+O(174,137,12,coral)+T(229,118,'=',38)
+  g+=rep(a,k=>O(277+k%4*40,117-(Math.ceil(a/4)-1)*20+Math.floor(k/4)*40,13,k<bag?blue:coral,2))
+  if(show){
+   const slash=(x,y)=>L(x-14,y+14,x+14,y-14,'#9b3136',4)
+   g+=slash(174,103)+slash(174,137)+rep(2,j=>slash(277+(bag+j)%4*40,117-(Math.ceil(a/4)-1)*20+Math.floor((bag+j)/4)*40))
+  }
+  g+=T(220,223,show?'拿走两颗橙球，袋里有 '+bag+' 颗':'两边都拿走两颗橙球',23)
+  q='x + 2 = '+a;eq='⇔';v='x = '+bag
+  desc='两种说法，答案相同';break}
+ case 49:{
+  const xs=[5-a,5,5+a]
+  g=T(220,3,'平均数一直是 5',23)+L(220,32,220,197,'#36535d88',2)
+  g+=rep(3,j=>{
+   const x=25+39*xs[j],y=60+53*j
+   return L(25,y,415,y,'#ffffffbb',5)+L(220,y,x,y,jade,6)+O(x,y,18,[gold,mint,coral][j],2)+T(x,y,xs[j],19)
+  })
+  g+=rep(11,j=>T(25+39*j,218,j,19))
+  q='σ';eq=a?'≈':'=';v=+Math.sqrt(2*a*a/3).toFixed(2)
+  desc='三个数越分散，标准差越大';break}
+ case 50:{
+  const rule=variation%3
+  const name=['相加','相乘','左边翻倍再相加'][rule]
+  g=T(220,12,'这次约定，※ 表示'+name,22)
+  if(rule===1)g+=grid(a,b,220,132,315,157,(j)=>j%2?blue:mint)
+  else{
+   g+=dots(a,90,127,120,128,blue)+T(219,127,'+',34)+dots(b,344,127,121,128,coral)
+   if(rule===2)g+=T(148,189,'× 2',22)
+  }
+  const expr=[a+' + '+b,a+' × '+b,'2 × '+a+' + '+b][rule]
+  g+=T(220,239,expr,27)
+  q=a+' ※ '+b;v=[a+b,a*b,2*a+b][rule]
+  desc='先看约定的规则，再计算';break}
+ case 51:{
+  function sail(cx,base,unit,mul,fill){
+   const w=unit*4,h=unit*3,x=cx-w/2
+   return P('M'+x+' '+base+'v-'+h+'l'+w+' '+h+'Z',fill,3)
+   +P('M'+x+' '+(base-11)+'h11v11','none',2)
+   +T(cx,base+23,4*mul,21)+T(x-19,base-h/2,3*mul,20)+T(cx+18,base-h/2-21,show||mul===1?5*mul:'?',22)
+  }
+  g=sail(72,202,21,1,mint)+sail(301,202,21*a,a,blue)+T(141,153,'∽',29)
+  g+=T(220,6,'所有边一起变成 '+a+' 倍',22)
+  q='5 × '+a;v=5*a;desc='形状相同，对应的角一样大';break}
+ case 52:case 53:case 54:{
+  const view=triangleView(i,a),others=view.angles.filter((_,j)=>j!==i-52)
+  g=view.g;q=D[i][0]+' = 180° − '+others[0]+'° − '+others[1]+'°';v=a+'°'
+  desc='三角形的三个内角加起来是 180°';break}
+ case 55:{
+  const start=Math.floor(a/10),k=a%10,xx=35+k*37,up=k>=5
+  g=R(35,113,185,31,'#ffffffa3',2,0)+R(220,113,185,31,'#ffc75b80',2,0)
+  g+=L(35,130,405,130)+rep(11,j=>L(35+j*37,130,35+j*37,j%5===0?158:142,ink,j%5===0?4:2))
+  g+=T(35,185,start,27)+T(405,185,start+1,27)+T(220,183,start+'.5',21)
+  g+=L(xx,97,xx,129,jade,3)+O(xx,81,16,gold,3)+T(xx,40,(a/10).toFixed(1),25)
+  if(show)g+=O(up?405:35,130,9,jade,2)+T(220,237,up?'到了中点，往大数走':'没到中点，往小数走',22)
+  q='⌊'+(a/10).toFixed(1)+'⌉';v=Math.round(a/10)
+  desc='四舍五入到整数，正好一半就进一';break}
+ case 56:{
+  const reversed=variation%2,first=reversed?'f':'g',last=reversed?'g':'f'
+  const mid=reversed?a*2:a+1
+  const machine=(x,name)=>G(x,116,R(-41,-50,82,100,name==='g'?mint:'#ffda88',15,3)+T(0,-72,name,28)+T(0,0,name==='g'?'+ 1':'× 2',25))
+  g=machine(111,first)+machine(330,last)+rep(2,k=>joinArrow(38+220*k,116,26)+joinArrow(157+220*k,116,26))
+  g+=T(16,116,a,24)+T(220,116,mid,26)+T(422,116,show?(reversed?mid+1:mid*2):'?',24)
+  g+=T(220,220,'先经过 '+first+'，再经过 '+last,24)
+  q='('+last+' ∘ '+first+')('+a+')';v=reversed?mid+1:mid*2
+  desc='调换顺序，结果会一样吗？';break}
+ case 57:{
+  const step=Math.min(35,399/(triNum(a)+2*(a-1)),149/a)
+  let x=220-step*(triNum(a)+2*(a-1))/2
+  for(let k=1;k<=a;k++){
+   const cx=x+step*k/2
+   g+=rep(k,row=>rep(row+1,col=>O(cx+(col-row/2)*step,174-(k-row-1)*step,step*.416,k%2?jade:coral,1.1)))
+   g+=T(cx,208,triNum(k),21)
+   if(k<a)g+=T(x+(k+1)*step,208,'+',17)
+   x+=(k+2)*step
+  }
+  g+=T(220,-4,'第 '+a+' 堆有 '+triNum(a)+' 颗',23)
+  q=a+'¢';v=a*(a+1)*(a+2)/6
+  desc='本集约定，把每堆的三角数加起来';break}
+ case 58:{
+  const size=a>3?.73:1
+  const bike=O(-37,15,23,'white',3)+O(37,15,23,'white',3)+P('M-37 15L-12 -19L3 15H-37M3 15L25 -15H-10M37 15L21 -32H34M-23 -21H-4','none',5,jade)+O(3,15,5,coral,1)
+  g=rep(a,j=>G(220+((j%3)-(Math.min(3,a-3*Math.floor(j/3))-1)/2)*145,a<=3?108:62+Math.floor(j/3)*88,bike,size))
+  g+=T(220,230,'每辆自行车有 2 个车轮',23)
+  q=a+' × 2';v=2*a;desc='车的数量翻倍，车轮数量也翻倍';break}
+ case 59:{
+  g=P('M55 35Q57 207 134 207H306Q383 207 385 35Z','#ffffff92',4)
+  g+=L(41,36,399,36,ink,6)
+  g+=rep(a,j=>{const x=148+48*(j%4),y=177-46*Math.floor(j/4);return O(x,y,21,violet,2)+O(x-6,y-7,5,'white',0)})
+  if(!a)g+=T(220,118,'∅',72)
+  g+=T(220,243,'碗里还有 '+a+' 颗葡萄',22)
+  q='碗里葡萄的集合';eq=a?'≠':'=';v='∅';desc='一个元素也没有，才是空集';break}
+ case 60:{
+  g=T(220,3,'正整数',22)
+  g+=rep(5,j=>{
+   const x=47+j*80
+   return O(x,55,29,'white',2)+T(x,55,a+j,22)+L(x,87,x,143,jade,3)+P('M'+(x-7)+' 133l7 11 7 -11Z',jade,1,jade)+O(x,178,29,mint,2)+T(x,178,2*(a+j),22)
+  })
+  g+=T(428,55,'…',23)+T(428,178,'…',23)+T(220,235,'正偶数',22)
+  q='每列的元素个数';v='ℵ₀';desc='每个数配上它的两倍，一直配下去';break}
+ }
+ return {g,q,v,desc,eq}
+}
 function art(){
+if(i>=48)return plusStage()
 let g='',q='',v='',desc='',sym=D[i][0],n=a*b,r=a*pi/180,X=222+112*Math.cos(r),Y=125-112*Math.sin(r),eq='=',c=C(i)
 switch(i){
 case 32:case 34:case 35:case 36:{
@@ -334,8 +497,8 @@ case 29:q='P(深色球)';v=a*10+'%';g=rep(10,j=>O(76+j%5*72,81+78*Math.floor(j/5
 case 30:q='位移';v='('+a+', '+b+')';g=rep(13,j=>L(70+j*25,20,70+j*25,220,'#cec9b9',2))+rep(9,j=>L(70,20+j*25,370,20+j*25,'#cec9b9',2))+O(220,120,7,ink)+L(220,120,220+a*25,120-b*25,red,7)+(a||b?`<g transform="translate(${220+a*25} ${120-b*25}) rotate(${Math.atan2(-b,a)*180/pi})">`+P('M6 0L-16 -10V10Z',red,2)+'</g>':'');desc='向右和向上为正，箭头指向终点';break
 }
 return {g,q,v,desc,eq}}
-const names='Plus|Minus|Times|Divide|Compare|Fraction|Percent|Square|Square Root|Cube|Absolute Value|Power|Logarithm|Angle|Pi|Pythagoras|Sine|Cosine|Tangent|Factorial|Summation|Infinity|Limit|Derivative|Integral|Unknown|Belongs To|Union|Intersection|Probability|Vector|Product|Equals|Approximately|Greater Than|Less Than|Not Equal|Super Factorial|Rectangle Area|Perimeter|Triangle Area|Circumference|Circle Area|Slope|Mean|Epsilon|Delta|Delta'.split('|')
-let lab=true,entered=0,order=[0,1,2,3,7,8,38,39,40,9,13,14,41,42,15,43,16,17,18,5,6,29,44,11,12,10,32,36,33,4,34,35,19,37,20,31,21,45,22,46,47,23,24,25,26,27,28,30]
+const names='Plus|Minus|Times|Divide|Compare|Fraction|Percent|Square|Square Root|Cube|Absolute Value|Power|Logarithm|Angle|Pi|Pythagoras|Sine|Cosine|Tangent|Factorial|Summation|Infinity|Limit|Derivative|Integral|Unknown|Belongs To|Union|Intersection|Probability|Vector|Product|Equals|Approximately|Greater Than|Less Than|Not Equal|Super Factorial|Rectangle Area|Perimeter|Triangle Area|Circumference|Circle Area|Slope|Mean|Epsilon|Delta|Delta|Equivalent|Sigma|Custom Rule|Similar|Alpha|Beta|Gamma|Rounding|Composition|Super Sum|Proportional|Empty Set|Aleph'.split('|')
+let lab=true,entered=0,order=[0,1,2,3,7,8,38,39,40,9,13,14,41,42,15,43,16,17,18,5,6,29,44,11,12,10,32,36,33,4,34,35,19,37,20,31,21,45,22,46,47,23,24,25,26,27,28,30,48,49,50,51,52,53,54,55,56,57,58,59,60]
 const pairs=[[0,1],[2,3],[7,8],[38,39,40],[14,41,42],[11,12],[16,17,18],[23,24],[27,28],[34,35]]
 function nextPair(){let group=pairs.find(row=>row.includes(i));return group?group[(group.indexOf(i)+1)%group.length]:null}
 const stageColors=[
@@ -348,8 +511,9 @@ const stageColors=[
  ['#277974','#dcfaf3','#004e48','#91e2cd'],
  ['#346499','#e0f3ff','#073b72','#8ecbff'],
  ['#9d5337','#ffdfc6','#792d0d','#ffb477'],
- ['#507846','#e4f5d5','#254c1a','#bde294']]
-const stageMap=[0,1,0,0,7,6,2,7,1,5,6,1,5,8,4,7,2,7,5,3,4,5,2,7,6,1,9,6,7,8,7,3,2,5,7,7,2,4,6,7,8,4,8,2,6,6,5,8]
+ ['#507846','#e4f5d5','#254c1a','#bde294'],
+ ['#a74477','#ffdeed','#80164c','#ffafd5']]
+const stageMap=[0,1,0,0,7,6,2,7,1,5,6,1,5,8,4,7,2,7,5,3,4,5,2,7,6,1,9,6,7,8,7,3,2,5,7,7,2,4,6,7,8,4,8,2,6,6,5,8,5,7,1,10,3,7,4,8,6,2,5,10,9]
 let currentStage=-1
 function paintStage(){
  if(currentStage===i)return
@@ -361,6 +525,13 @@ function paintStage(){
 function glyph(){
 let bar=(x,y,u,v,w=25)=>L(x,y,u,v,'black',w),dot=(x,y,r)=>O(x,y,r,'black',0),h=bar(-109,0,109,0),sym=D[i][0],bits
 switch(i){
+case 48:bits=[P('M-133 0L-65 -75V-31H65V-75L133 0L65 75V31H-65V75Z','none',15,'black')];break
+case 50:bits=[bar(-87,-87,87,87,21),bar(-87,87,87,-87,21),dot(0,-86,17)+dot(0,86,17)+dot(-86,0,17)+dot(86,0,17)];break
+case 51:bits=[P('M-112 28C-39 -98 39 98 112 -28','none',24,'black')];break
+case 55:bits=[P('M-83 -101V101H-19M19 -101H83V101','none',21,'black')];break
+case 56:bits=[T(0,-6,variation%2?'g ∘ f':'f ∘ g',112,'black',700)];break
+case 58:bits=[P('M116 -55C29 -100 -13 90 -79 57C-151 21 -104 -79 -45 -52C8 -30 45 95 116 49','none',21,'black')];break
+case 59:bits=[O(0,0,88,'none',20,'black'),bar(-96,96,96,-96,17)];break
 case 0:bits=[h,bar(0,-109,0,109)];break
 case 1:bits=[h];break
 case 2:bits=[bar(-80,-80,80,80),bar(-80,80,80,-80)];break
@@ -402,7 +573,7 @@ if(actual>limit)f.style.fontSize=parseFloat(getComputedStyle(f).fontSize)*limit/
 $('mode').onclick=()=>{select(nextPair())}
 function step(k){select(order[(order.indexOf(i)+k+order.length)%order.length])}
 function select(j){entered=performance.now();
-let last=i,old=a,other=b;i=(j+D.length)%D.length;[a,b]=[D[i][2],D[i][5]];
+variation=0;let last=i,old=a,other=b;i=(j+D.length)%D.length;[a,b]=[D[i][2],D[i][5]];
 if(last!==i&&pairs.some(pair=>pair.includes(i)&&pair.includes(last))){
 if(last===0&&i===1){a=old+other;b=other}
 else if(last===1&&i===0){a=old-other;b=other}
@@ -421,6 +592,7 @@ $('hint').textContent=(b!==undefined?(i===3?'↕ 左边调每人颗数，右边�
 if(i===45)$('hint').textContent='↕ 下滑缩小误差圈，上滑放大　·　轻点重来'
 if(i===22)$('hint').textContent='↕ 上下拖动调步数　·　轻点再走一步'
 if(i===46)$('hint').textContent='↕ 上下拖动调输入误差　·　轻点换一题'
+if(i>=48)$('hint').textContent=symbolHints[i-48]
 if(i===47)$('hint').textContent='↕ 左边调早上，右边调中午　·　松手看温差'
 render()}
 function change(second,n){
@@ -433,6 +605,9 @@ if(i===5)a=Math.min(a,b)
 if(i===45)launchBall()
 }
 function tap(){
+if(i===50||i===56){variation++;return}
+if(i===59){a=a?a-1:4;return}
+if(i>=52&&i<=54){a=a+15>D[i][4]?D[i][3]:a+15;return}
 if(i===45){launchBall();return}
 let d=D[i],rand=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1))
 if(i<=3){let old=a;do{a=rand(1,[12,15,6,6][i]);b=rand(1,[12,a,6,6][i])}while(a===old)}
@@ -462,7 +637,7 @@ if(!drag||drag.id!==e.pointerId)return
 let dy=(drag.y-e.clientY)*600/S.clientHeight
 if(!drag.moved&&Math.abs(dy)<5)return
 let first=!drag.moved;drag.moved=true
-let delta=i===45?dy/62:i===46?dy/40:[13,16,17,18].includes(i)?dy*.75:i===6?dy/4:dy/19
+let delta=i>=52&&i<=55?dy/4:i===60?dy/6:i>=48?dy/(i===51?72:39):i===45?dy/62:i===46?dy/40:[13,16,17,18].includes(i)?dy*.75:i===6?dy/4:dy/19
 if(i<3&&Math.abs(dy)>150)delta+=Math.sign(dy)*((Math.abs(dy)-150)/20)**2
 let before=a,prior=b;change(drag.second,drag.base+Math.round(delta));if(first||a!==before||prior!==b)render()}
 S.parentElement.onpointerup=S.parentElement.onpointercancel=e=>{
@@ -471,7 +646,7 @@ if(!drag.moved&&e.type==='pointerup')tap()
 if(i===45)launchBall()
 drag=null;show=true;born=performance.now();render()}
 for(let k of [-1,1]){let el=$(k<0?'prev':'next');el.innerHTML='<svg width="28" viewBox="0 0 32 32" stroke-linecap="round" stroke-linejoin="round">'+P(k<0?'M21 5L10 16L21 27':'M11 5L22 16L11 27','none',5)+'</svg>';el.onclick=()=>{unlock();step(k)}}
-const categories=[['算一算',0,7],['数与运算',7,13],['图形与角度',13,19],['排列、累加与变化',19,25],['代数、集合与概率',25,32],['更多符号',32,38],['测量与变化',38,45]]
+const categories=[['第 11 期 · 新符号',48,61],['算一算',0,7],['数与运算',7,13],['图形与角度',13,19],['排列、累加与变化',19,25],['代数、集合与概率',25,32],['更多符号',32,38],['测量与变化',38,45]]
 $('catalog').innerHTML=categories.map(([title,start,end])=>{
  const ids=Array.from({length:end-start},(_,k)=>start+k)
  if(start===19)ids.splice(3,1,45,22,46,47)
@@ -482,7 +657,7 @@ $('all').onclick=()=>$('menu').showModal()
 $('closeMenu').onclick=()=>$('menu').close()
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('hint').textContent='此浏览器不支持全屏，试试横屏玩吧'}}
 onresize=render;onkeydown=e=>{if(!$('cover').hidden||$('menu').open)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight')step(e.key==='ArrowLeft'?-1:1);if(e.key==='ArrowUp'||e.key==='ArrowDown'){change(false,a+(e.key==='ArrowUp'?1:-1));born=performance.now();render()}}
-select(location.hash==='#epsilon'?45:0)
+select(location.hash==='#plus11'?48:location.hash==='#epsilon'?45:0)
 function dance(t){
 if(i===45)moveBall(t)
 if(i===46){
@@ -500,6 +675,8 @@ if([3,6].includes(i)&&j){dx=dir*beat*19;dy=dir*accent*24;sc=1+dir*beat*.18}
 if([32,33,36].includes(i)&&j<2){dx=dir*accent*64;dy=dir*z*20}
 if([34,35,4].includes(i)&&j<2)rot=dir*beat*13
 if([0,2].includes(i))rot=dir*beat*12
+if(i===50&&j===2)sc=1+.21*z
+if(i===59&&j===1)rot=beat*8
 if(i===19&&j)dy=12*beat
 part.setAttribute('transform',`translate(${dx*m} ${dy*m}) rotate(${rot*m}) scale(${1+(sc-1)*m})`)
 }
@@ -513,7 +690,7 @@ window.addEventListener('beforeinstallprompt',event=>{
 })
 $('installApp').onclick=async()=>{if(deferred){let p=deferred;deferred=null;$('installApp').style.display='none';await p.prompt()}}
 window.addEventListener('appinstalled',()=>{$('installApp').style.display='none'})
-const appVersion='4.3.2',versionButtons=document.querySelectorAll('.hmbVersion')
+const appVersion='4.4.0',versionButtons=document.querySelectorAll('.hmbVersion')
 let busy=false,latest='',lastCheck=0
 const notice=$('hmbNotice')
 let hideNotice
