@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="hmb-version" content="4.4.0"><title>Henry's Math Band</title><link rel="manifest" href="./manifest.webmanifest">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="hmb-version" content="4.4.1"><title>Henry's Math Band</title><link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#103633">
 <meta name="apple-mobile-web-app-title" content="Henry's Math Band">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -121,7 +121,7 @@ main:before{background:linear-gradient(180deg,transparent 22%,#ffffff14 22% 28%,
 #catalog button b{font-family:Arial,'DejaVu Sans',sans-serif}
 @media(max-width:520px){#menu{padding:13px}.list{gap:7px}.list button{font-size:12px}.list b{font-size:22px}}
 </style><div hidden id="hmbNotice" role="status"></div><div id="cover">
- <button class="hmbVersion" title="检查更新">V4.4.0 · 检查更新</button>
+ <button class="hmbVersion" title="检查更新">V4.4.1 · 检查更新</button>
  <img id="coverArt" src="cover-henry.webp" width="3072" height="2048" fetchpriority="high" alt="Henry 手绘的彩色数学符号" onerror="this.hidden=true">
  <div id="coverActions">
   <h1>Henry’s <span>Math Band<svg aria-hidden="true" viewBox="0 0 240 14" preserveAspectRatio="none"><path fill="currentColor" d="M2 9Q110 -5 235 6Q243 8 235 10Q113 5 6 14Q-2 14 2 9"/></svg></span></h1>
@@ -130,11 +130,11 @@ main:before{background:linear-gradient(180deg,transparent 22%,#ffffff14 22% 28%,
  </div>
  <button id="installApp" style="display:none;border:1px solid #173b3950">安装到桌面</button>
 </div>
-<main><header class="tools"><button class="hmbVersion" title="检查更新">V4.4.0 ↻</button><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
+<main><header class="tools"><button class="hmbVersion" title="检查更新">V4.4.1 ↻</button><button id="all">全部符号</button><nav><button id="music">♫　播放音乐</button><button id="full" aria-label="全屏">全屏</button></nav></header>
 <section><div id="title"><div id="en"></div><div id="cn"></div></div>
 <svg id="stage" role="img"></svg><button class="arrow" id="prev" aria-label="上一个"></button><button class="arrow" id="next" aria-label="下一个"></button><div id="formula"></div><button id="mode">看图解</button><div id="hint"></div><div id="keys"></div></section></main>
 <dialog id="menu"><header>选择乐队成员<button id="closeMenu">关闭 ×</button></header><div id="catalog"></div></dialog>
-<audio loop preload="auto" id="song" src="./band.mp3"></audio>
+<audio preload="auto" id="song" src="./parallel.mp3"></audio>
 <script>
 const $=s=>document.getElementById(s),S=$('stage'),song=$('song'),ink='#132524',red='#00776c',blue='#89bfb9',sun='#65b9af',mint='#a1d3cc',purple='#d2e8e5',pink='#508f86',colors=[red,blue,sun,mint,purple,pink],C=i=>colors[i%6],pi=Math.PI
 // symbol, name, initial value, minimum, maximum, optional second control
@@ -614,19 +614,48 @@ if(i<=3){let old=a;do{a=rand(1,[12,15,6,6][i]);b=rand(1,[12,a,6,6][i])}while(a==
 else if([13,16,17,18].includes(i))a=a>=d[4]?0:Math.min(a+15,d[4])
 else change(false,a>=(i===5?b:d[4])?d[3]:a+1)
 }
-let pending=false
-function blocked(){pending=false;$('go').textContent='重试播放';$('music').textContent='重试音乐'}
+// Keep one player across all stages. Repeat the short theme before the full track.
+const playlist=[song.getAttribute('src'),'./band.mp3']
+let track=0,pass=1,wantsMusic=false,attempt=0,failedOnce=false
+function blocked(){wantsMusic=false;$('go').textContent='重试播放';$('music').textContent='重试音乐'}
 function play(){
-pending=true;$('go').textContent='音乐加载中…';$('music').textContent='加载中…'
-if(song.error)song.load()
-song.play().catch(()=>{if(pending)blocked()})
+ wantsMusic=true
+ const token=++attempt
+ $('go').textContent='音乐加载中…';$('music').textContent='加载中…'
+ if(song.error)song.load()
+ song.play().catch(err=>{
+  if(token!==attempt||!wantsMusic)return
+  if(song.error)unavailable()
+  else blocked()
+ })
 }
-song.onplaying=()=>{if(song.paused)return;pending=false;started=true;$('cover').hidden=true;$('music').textContent='Ⅱ　暂停音乐'}
-song.onpause=()=>{$('music').textContent='♫　播放音乐'}
-song.onerror=blocked
+function pauseMusic(){
+ wantsMusic=false;attempt++;song.pause();$('music').textContent='♫　播放音乐'
+}
+function switchTrack(){
+ track=1-track;pass=1;song.src=playlist[track]
+ if(wantsMusic)play()
+}
+function unavailable(){
+ if(!song.error)return
+ if(failedOnce){failedOnce=false;blocked();return}
+ failedOnce=true;switchTrack()
+}
+song.onended=()=>{
+ if(!wantsMusic)return
+ if(track===0&&pass===1){pass=2;song.currentTime=0;play()}
+ else switchTrack()
+}
+song.onplaying=()=>{
+ if(song.paused)return
+ failedOnce=false;started=true;$('cover').hidden=true;$('music').textContent='Ⅱ　暂停音乐'
+}
+song.onpause=()=>{if(song.paused&&!song.ended)$('music').textContent='♫　播放音乐'}
+song.onerror=unavailable
+if(song.error)unavailable()
 $('go').onclick=play
-$('silent').onclick=()=>{pending=false;started=true;song.pause();$('cover').hidden=true;$('music').textContent='♫　播放音乐'}
-$('music').onclick=()=>{if(song.paused)play();else{pending=false;song.pause()}}
+$('silent').onclick=()=>{pauseMusic();started=true;$('cover').hidden=true}
+$('music').onclick=()=>{if(song.paused)play();else pauseMusic()}
 function unlock(){}
 S.parentElement.onpointerdown=e=>{
 if(drag||e.target.closest("button"))return;unlock();S.parentElement.setPointerCapture(e.pointerId)
@@ -690,7 +719,7 @@ window.addEventListener('beforeinstallprompt',event=>{
 })
 $('installApp').onclick=async()=>{if(deferred){let p=deferred;deferred=null;$('installApp').style.display='none';await p.prompt()}}
 window.addEventListener('appinstalled',()=>{$('installApp').style.display='none'})
-const appVersion='4.4.0',versionButtons=document.querySelectorAll('.hmbVersion')
+const appVersion='4.4.1',versionButtons=document.querySelectorAll('.hmbVersion')
 let busy=false,latest='',lastCheck=0
 const notice=$('hmbNotice')
 let hideNotice

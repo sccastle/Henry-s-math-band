@@ -1,5 +1,5 @@
-const scope=self.registration.scope,prefix='henry-math-band-'+scope+'-',version=prefix+'4.4.0'
-const urls=['cover-henry.webp','band.mp3','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','maskable.png']
+const scope=self.registration.scope,prefix='henry-math-band-'+scope+'-',version=prefix+'4.4.1'
+const urls=['cover-henry.webp','parallel.mp3','band.mp3','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','maskable.png']
 const absolute=s=>new URL(s,scope).href,home=absolute('index.html')
 const stamp=s=>{const m=s.match(/<meta name="hmb-version" content="(\d+)\.(\d+)\.(\d+)">/);return m?+m[1]*1e6 + +m[2]*1e3 + +m[3]:0}
 async function page(c,timeout){
@@ -34,7 +34,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  }))
  for(const k of old)await caches.delete(k)
 })()))
-self.addEventListener('message',e=>{if(e.data==='hmb-ready')e.ports[0]?.postMessage('4.4.0')})
+self.addEventListener('message',e=>{if(e.data==='hmb-ready')e.ports[0]?.postMessage('4.4.1')})
 self.addEventListener('fetch',e=>{
  const req=e.request,u=new URL(req.url)
  if(req.method!=='GET'||req.headers.has('X-HMB-Check'))return
@@ -53,7 +53,7 @@ self.addEventListener('fetch',e=>{
   return r
  }
  const range=req.headers.get('Range')
- if(!range||name!=='band.mp3')return cached
+ if(!range||!name.endsWith('.mp3'))return cached
  let m=/^bytes=(\d*)-(\d*)$/.exec(range)
  if(!m)return fetch(req)
  const buf=await cached.blob(),n=buf.size,lo=m[1]?+m[1]:Math.max(0,n-Number(m[2])),hi=m[1]&&m[2]?Math.min(n-1,+m[2]):n-1
